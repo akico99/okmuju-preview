@@ -253,11 +253,19 @@
 		done.focus({ preventScroll: true });
 	});
 
-	// 휴대폰: 견적 계산기를 보는 동안 오른쪽 빠른 메뉴 아이콘이 버튼을 가리지 않게 잠시 숨긴다
+	// 휴대폰: 사진 아래 가격 띠나 견적 계산기를 보는 동안 오른쪽 빠른 메뉴 아이콘이 버튼을 가리지 않게 잠시 숨긴다
 	if (document.body.classList.contains('plus-m') && 'IntersectionObserver' in window) {
-		new IntersectionObserver(function (entries) {
-			document.body.classList.toggle('plus-quote-visible', entries[0].isIntersecting);
-		}).observe(document.getElementById('omf'));
+		var onScreen = new Set();
+		var observer = new IntersectionObserver(function (entries) {
+			entries.forEach(function (entry) {
+				if (entry.isIntersecting) onScreen.add(entry.target);
+				else onScreen.delete(entry.target);
+			});
+			document.body.classList.toggle('plus-quote-visible', onScreen.size > 0);
+		});
+		Array.prototype.forEach.call(document.querySelectorAll('.plus-mhero, #omf'), function (target) {
+			observer.observe(target);
+		});
 	}
 
 	render();
