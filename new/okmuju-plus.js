@@ -1,16 +1,16 @@
 // 국가대표스키샵 개선 블록 동작 (PC index.html·휴대폰 mobile.html 공용)
-// - 견적 계산: 날짜로 주중·주말을 정하고, 리프트권 시간과 품목별 인원으로 합계와 리프트권 정가 대비 절약액을 보여 준다.
+// - 첫 화면 사진: 첫 장을 먼저 받고 나머지 장을 그 뒤에 받아 5초마다 바꿔 보여 준다.
+// - 견적 계산: 날짜로 주중·주말을 정하고, 리프트권 시간과 품목별 인원으로 예상 금액을 보여 준다.
 // - 예약 신청: 5칸을 확인하고 완료 화면을 보여 준다. 미리보기라 어디에도 전송하지 않는다.
-// - PC 하단 견적 바·휴대폰 하단 바에 합계를 보여 준다.
-// - 첫 화면 슬라이드는 첫 장을 먼저 받고 나머지 장을 그 뒤에 받아, 느린 휴대폰 회선에서 첫 사진이 빨리 뜨게 한다.
+// - PC 하단 예약 바·휴대폰 하단 바에 합계를 보여 준다.
 (function () {
 	'use strict';
 
-	// 리프트권 요금 [주중, 주말]과 정가 [주중, 주말] (26/27시즌 셀프견적·리프트권 가격표 기준)
+	// 리프트권 요금 [주중, 주말] (26/27시즌 셀프견적 기준)
 	var LIFT_PRICES = {
-		3: { adult: [46000, 56000], child: [37000, 45000], adultList: [63000, 77000], childList: [50000, 61000] },
-		4: { adult: [53000, 64000], child: [42000, 50000], adultList: [73000, 87000], childList: [58000, 69000] },
-		6: { adult: [61000, 71000], child: [48000, 56000], adultList: [83000, 97000], childList: [66000, 77000] }
+		3: { adult: [46000, 56000], child: [37000, 45000] },
+		4: { adult: [53000, 64000], child: [42000, 50000] },
+		6: { adult: [61000, 71000], child: [48000, 56000] }
 	};
 	// 렌탈·강습 요금 [주중, 주말] (셀프견적 단가, 강습은 레벨 1 강사 1명)
 	var RENTAL_PRICES = {
@@ -25,24 +25,33 @@
 	};
 	var WEEKDAY_NAMES = ['일', '월', '화', '수', '목', '금', '토'];
 	var DEFAULT_DAY_HINT = '날짜를 고르면 주중·주말 요금이 자동으로 맞춰집니다. 공휴일이면 주말을 눌러 주세요.';
-	var DEFAULT_BAR_TEXT = '날짜와 인원을 고르면 예상 금액이 바로 나옵니다.';
+	var DEFAULT_BAR_TEXT = '날짜와 인원을 고르고 예약을 신청하세요.';
 
 	function todayValue() {
 		var now = new Date();
 		return now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
 	}
 
-	// 첫 화면 슬라이드: 첫 장을 다 받은 뒤 나머지 장을 받는다 (휴대폰은 data-src 이미지, PC는 배경 사진 2~9장)
-	var visual = document.getElementById('main_visual');
-	if (visual) {
-		var firstSlide = new Image();
-		firstSlide.onload = firstSlide.onerror = function () {
-			visual.classList.add('plus-slides-ready');
-			Array.prototype.forEach.call(visual.querySelectorAll('img[data-src]'), function (image) {
-				image.src = image.getAttribute('data-src');
-			});
-		};
-		firstSlide.src = document.body.classList.contains('plus-m') ? 'img/2026/m/1.jpg' : 'img/2026/p/1.jpg';
+	// 첫 화면 사진: 첫 장을 받은 뒤 나머지 장을 불러오고, 5초마다 다음 사진으로 넘긴다
+	// (다음 사진을 아직 다 받지 못했으면 그 차례는 건너뛰고, 동작 줄이기 설정이면 첫 장에 머문다)
+	var heroPhotos = Array.prototype.slice.call(document.querySelectorAll('.plus-top-photos img'));
+	function startHeroPhotos() {
+		heroPhotos.forEach(function (photo) {
+			if (photo.hasAttribute('data-src')) photo.src = photo.getAttribute('data-src');
+		});
+		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		var current = 0;
+		setInterval(function () {
+			var next = (current + 1) % heroPhotos.length;
+			if (!heroPhotos[next].complete) return;
+			heroPhotos[current].classList.remove('is-active');
+			heroPhotos[next].classList.add('is-active');
+			current = next;
+		}, 5000);
+	}
+	if (heroPhotos.length > 1) {
+		if (heroPhotos[0].complete) startHeroPhotos();
+		else heroPhotos[0].addEventListener('load', startHeroPhotos);
 	}
 
 	var quoteForm = document.getElementById('plus-quote-form');
@@ -54,7 +63,6 @@
 	var summaryDay = document.getElementById('plus-summary-day');
 	var linesList = document.getElementById('plus-lines');
 	var totalText = document.getElementById('plus-total');
-	var saveText = document.getElementById('plus-save');
 	var openBooking = document.getElementById('plus-open-booking');
 	var booking = document.getElementById('plus-booking');
 	var nameInput = document.getElementById('plus-name');
@@ -65,7 +73,7 @@
 	var bookingError = document.getElementById('plus-error');
 	var done = document.getElementById('plus-done');
 	var result = document.getElementById('plus-result');
-	// PC 하단 견적 바(PC에만 있음)와 휴대폰 하단 바 가운데 버튼(휴대폰에만 있음)
+	// PC 하단 예약 바(PC에만 있음)와 휴대폰 하단 바 가운데 버튼(휴대폰에만 있음)
 	var barText = document.getElementById('plus-bar-text');
 	var barTotal = document.getElementById('plus-bar-total');
 	var barButton = document.getElementById('plus-bar-btn');
@@ -98,18 +106,11 @@
 		return RENTAL_PRICES[item][dayIndex];
 	}
 
-	function listPrice(item, dayIndex, hours) {
-		if (item === 'liftAdult') return LIFT_PRICES[hours].adultList[dayIndex];
-		if (item === 'liftChild') return LIFT_PRICES[hours].childList[dayIndex];
-		return unitPrice(item, dayIndex, hours);
-	}
-
 	function render() {
 		var weekend = checkedValue(quoteForm, 'day') === 'weekend';
 		var dayIndex = weekend ? 1 : 0;
 		var hours = Number(checkedValue(quoteForm, 'hours'));
 		var total = 0;
-		var listTotal = 0;
 		var lines = [];
 
 		countRows.forEach(function (row) {
@@ -120,7 +121,6 @@
 			if (count === 0) return;
 			lines.push({ name: row.getAttribute('data-name').replace('{h}', hours), count: count, amount: price * count });
 			total += price * count;
-			listTotal += listPrice(item, dayIndex, hours) * count;
 		});
 
 		linesList.textContent = '';
@@ -136,7 +136,6 @@
 		});
 		summaryDay.textContent = (dateInput.value ? formatDate(dateInput.value) + ' · ' : '') + (weekend ? '주말' : '주중') + ' 요금';
 		totalText.textContent = total.toLocaleString('ko-KR');
-		saveText.textContent = listTotal > total ? '리프트권 정가보다 ' + won(listTotal - total) + ' 저렴합니다' : '';
 		openBooking.disabled = total === 0;
 		state = { weekend: weekend, total: total, lines: lines };
 
@@ -144,9 +143,9 @@
 		if (barText) {
 			barText.textContent = total ? composition : DEFAULT_BAR_TEXT;
 			barTotal.textContent = total ? won(total) : '';
-			barButton.textContent = total ? '예약 신청' : '견적 계산하기';
+			barButton.textContent = total ? '예약 신청' : '예약하기';
 		}
-		if (mobileMain) mobileMain.textContent = total ? won(total) + ' · 예약 신청' : '견적·예약';
+		if (mobileMain) mobileMain.textContent = total ? won(total) + ' · 예약 신청' : '예약하기';
 	}
 
 	// 날짜를 고르면 주중·주말을 자동으로 맞춘다 (공휴일은 손님이 주말을 직접 누른다)
@@ -253,7 +252,7 @@
 		done.focus({ preventScroll: true });
 	});
 
-	// 휴대폰: 사진 아래 가격 띠나 견적 계산기를 보는 동안 오른쪽 빠른 메뉴 아이콘이 버튼을 가리지 않게 잠시 숨긴다
+	// 휴대폰: 첫 화면이나 예약하기 구역을 보는 동안 오른쪽 빠른 메뉴 아이콘이 버튼을 가리지 않게 잠시 숨긴다
 	if (document.body.classList.contains('plus-m') && 'IntersectionObserver' in window) {
 		var onScreen = new Set();
 		var observer = new IntersectionObserver(function (entries) {
@@ -263,7 +262,7 @@
 			});
 			document.body.classList.toggle('plus-quote-visible', onScreen.size > 0);
 		});
-		Array.prototype.forEach.call(document.querySelectorAll('.plus-mhero, #omf'), function (target) {
+		Array.prototype.forEach.call(document.querySelectorAll('.plus-top, #omf'), function (target) {
 			observer.observe(target);
 		});
 	}

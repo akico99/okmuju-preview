@@ -29,7 +29,7 @@
 <!-- 개선: 추가 스타일·글꼴 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;800&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@800&family=Noto+Sans+KR:wght@300;400;500;700;800&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="okmuju-plus.css">
 <!--[if lte IE 8]>
 <script src="../js/html5.js"></script>
@@ -76,190 +76,28 @@ var g5_cookie_domain = "";
 
     <div id="container">
     
-<div class="video_visual">
-	<div class="visual_txt">
-		<p class="con1"><strong>26/27 SEASON</strong><br></p>
-		<p class="tit"><strong><span>국가대표</span>스키샵이 왜 유명하냐구요?</strong><br><br></p>
-		<p class="con">1. 신상의류가 아니면  <span class="imp"> 전액 환불제도 실시</span><br>
-		<p class="con">2. 고객의 안전을 위한  <span class="imp">1~2년 주기 장비교체</span><br>
-		<p class="con">3. <span class="imp">리프트 최저가</span> 보장제도 실시</p><br>
-		<!--p class="tit"><strong>사업자임에도 이상한마케팅을 모른다면 나가주세요.</strong></p-->
-		<p class="con">미친 자신감! <span>3분이면 확인 가능</span>합니다.</p>
-		<!--button type="button" class="result_go"></button-->
+<!-- 개선: 첫 화면 (26/27 신상 스키복 사진 + 매장 약속, 기존 슬라이드·문구 대체) -->
+<section class="plus-top" id="plus-top">
+	<div class="plus-top-text">
+		<p class="plus-top-season">26/27 SEASON</p>
+		<h2 class="plus-top-title">올겨울은<br><em>26/27 신상</em> 입고 타세요.</h2>
+		<p class="plus-top-lead">신상의류가 아니면 전액 환불해 드립니다.</p>
+		<ul class="plus-top-facts">
+			<li><b>의류</b>26/27 시즌 신상</li>
+			<li><b>장비</b>1~2년 주기 교체</li>
+			<li><b>헬멧·고글</b>매년 새 제품, 살균 소독</li>
+		</ul>
+		<p class="plus-top-actions"><a class="plus-top-btn" href="#omf">예약하기</a><a class="plus-top-btn plus-top-btn-line" href="https://pf.kakao.com/_cyxdZV" target="_blank" rel="noopener">카톡 상담</a></p>
+		<p class="plus-top-proof"><b>★ 4.93</b> 네이버 방문자 리뷰 660건 <small>2026.12.16 기준</small></p>
 	</div>
-	<!-- div class="video_wrap">
-		<div style="padding:56.25% 0 0 0;position:relative;">
-		<iframe src="https://player.vimeo.com/video/897825311?h=d780e96b62&autoplay=1&title=0&byline=0&portrait=0&muted=1&loop=1" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
-		<script src="https://player.vimeo.com/api/player.js"></script>
-		</div>
-	</div -->
-	<div class="main_mask"></div>
-		<div id="main_visual">
-		<div><img src="img/2026/m/1.jpg" class="img_fix" fetchpriority="high" /></div>
-		<!-- 개선: 2~10번째 사진은 첫 사진을 받은 뒤 okmuju-plus.js가 data-src로 불러옴 -->
-		<div><img data-src="img/2026/m/2.jpg" class="img_fix" alt="" /></div>
-		<div><img data-src="img/2026/m/3.jpg" class="img_fix" alt="" /></div>
-		<div><img data-src="img/2026/m/4.jpg" class="img_fix" alt="" /></div>
-		<div><img data-src="img/2026/m/5.jpg" class="img_fix" alt="" /></div>
-		<div><img data-src="img/2026/m/6.jpg" class="img_fix" alt="" /></div>
-		<div><img data-src="img/2026/m/7.jpg" class="img_fix" alt="" /></div>
-		<div><img data-src="img/2026/m/8.jpg" class="img_fix" alt="" /></div>
-		<div><img data-src="img/2026/m/9.jpg" class="img_fix" alt="" /></div>
-		<div><img data-src="img/2026/m/10.jpg" class="img_fix" alt="" /></div>
-	</div>
-	</div><!-- //visual -->
-
-<!-- 개선: 휴대폰 첫 화면 사진 아래 가격·견적 버튼·평점 -->
-<div class="plus-mhero">
-	<p class="plus-hero-price"><span>리프트 6시간권 대인</span> <strong>주중 61,000원</strong> · <strong>주말 71,000원</strong> <s>정가 83,000원 · 97,000원</s></p>
-	<p class="plus-hero-actions"><a class="plus-btn plus-btn-main" href="#omf">견적 계산하기</a><a class="plus-btn plus-btn-line" href="https://pf.kakao.com/_cyxdZV" target="_blank" rel="noopener">카톡 상담</a></p>
-	<p class="plus-hero-proof"><b>★ 4.93</b> 네이버 방문자 리뷰 660건 <small>2026.12.16 기준</small><br>리프트권 할인판매량 8년 연속 1위</p>
-</div>
-
-<!-- 개선: 견적 계산기와 예약 신청 시작 (기존 셀프견적·견적신청 폼 대체, 미리보기라 전송하지 않음) -->
-<section class="plus-quote" id="omf">
-	<div class="plus-wrap">
-		<h2 class="plus-quote-title"><img src="../theme/okmuju_2023/img/main/img28.jpg" class="img_fix" width="1000" height="250" alt="비교불가! 최저가견적신청 다이렉트 견적신청"></h2>
-		<p class="plus-quote-lead">날짜와 인원을 고르면 예상 금액이 바로 나옵니다.<br>예약 신청은 이름과 연락처만 적으시면 됩니다.</p>
-		<form class="plus-table" id="plus-quote-form" novalidate>
-			<table>
-				<tbody>
-				<tr>
-					<th scope="row">이용 날짜</th>
-					<td>
-						<div class="plus-date">
-							<input type="date" id="plus-date" aria-label="이용 날짜">
-							<span class="plus-choice" role="group" aria-label="요금 구분">
-								<label><input type="radio" name="day" value="weekday" checked><span>주중</span></label>
-								<label><input type="radio" name="day" value="weekend"><span>주말</span></label>
-							</span>
-						</div>
-						<p class="plus-hint" id="plus-day-hint">날짜를 고르면 주중·주말 요금이 자동으로 맞춰집니다. 공휴일이면 주말을 눌러 주세요.</p>
-					</td>
-				</tr>
-				<tr>
-					<th scope="row">리프트권</th>
-					<td>
-						<span class="plus-choice plus-hours" role="group" aria-label="리프트권 시간">
-							<label><input type="radio" name="hours" value="3"><span>3시간</span></label>
-							<label><input type="radio" name="hours" value="4"><span>4시간</span></label>
-							<label><input type="radio" name="hours" value="6" checked><span>6시간</span></label>
-						</span>
-						<div class="plus-counts">
-							<div class="plus-count" data-item="liftAdult" data-name="리프트 {h}시간 대인">
-								<span class="plus-count-name">대인 <small class="plus-count-price"></small></span>
-								<span class="plus-stepper"><button type="button" data-step="-1" aria-label="리프트 대인 한 명 빼기">−</button><output>0</output><button type="button" data-step="1" aria-label="리프트 대인 한 명 더하기">+</button></span>
-							</div>
-							<div class="plus-count" data-item="liftChild" data-name="리프트 {h}시간 소인">
-								<span class="plus-count-name">소인 <small class="plus-count-price"></small></span>
-								<span class="plus-stepper"><button type="button" data-step="-1" aria-label="리프트 소인 한 명 빼기">−</button><output>0</output><button type="button" data-step="1" aria-label="리프트 소인 한 명 더하기">+</button></span>
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<th scope="row">장비렌탈</th>
-					<td>
-						<div class="plus-counts">
-							<div class="plus-count" data-item="ski" data-name="스키 장비">
-								<span class="plus-count-name">스키 <small class="plus-count-price"></small></span>
-								<span class="plus-stepper"><button type="button" data-step="-1" aria-label="스키 장비 한 명 빼기">−</button><output>0</output><button type="button" data-step="1" aria-label="스키 장비 한 명 더하기">+</button></span>
-							</div>
-							<div class="plus-count" data-item="board" data-name="보드 장비">
-								<span class="plus-count-name">보드 <small class="plus-count-price"></small></span>
-								<span class="plus-stepper"><button type="button" data-step="-1" aria-label="보드 장비 한 명 빼기">−</button><output>0</output><button type="button" data-step="1" aria-label="보드 장비 한 명 더하기">+</button></span>
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<th scope="row">의류렌탈</th>
-					<td>
-						<div class="plus-counts">
-							<div class="plus-count" data-item="wear" data-name="신상의류">
-								<span class="plus-count-name">신상의류 <small class="plus-count-price"></small></span>
-								<span class="plus-stepper"><button type="button" data-step="-1" aria-label="신상의류 한 명 빼기">−</button><output>0</output><button type="button" data-step="1" aria-label="신상의류 한 명 더하기">+</button></span>
-							</div>
-							<div class="plus-count" data-item="premium" data-name="프리미엄의류">
-								<span class="plus-count-name">프리미엄의류 <small class="plus-count-price"></small></span>
-								<span class="plus-stepper"><button type="button" data-step="-1" aria-label="프리미엄의류 한 명 빼기">−</button><output>0</output><button type="button" data-step="1" aria-label="프리미엄의류 한 명 더하기">+</button></span>
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<th scope="row">안전장비</th>
-					<td>
-						<div class="plus-counts">
-							<div class="plus-count" data-item="helmet" data-name="헬멧+고글">
-								<span class="plus-count-name">헬멧+고글 <small class="plus-count-price"></small></span>
-								<span class="plus-stepper"><button type="button" data-step="-1" aria-label="헬멧+고글 한 명 빼기">−</button><output>0</output><button type="button" data-step="1" aria-label="헬멧+고글 한 명 더하기">+</button></span>
-							</div>
-							<div class="plus-count" data-item="guard" data-name="보호대">
-								<span class="plus-count-name">보호대 <small class="plus-count-price"></small></span>
-								<span class="plus-stepper"><button type="button" data-step="-1" aria-label="보호대 한 명 빼기">−</button><output>0</output><button type="button" data-step="1" aria-label="보호대 한 명 더하기">+</button></span>
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<th scope="row">강습</th>
-					<td>
-						<div class="plus-counts">
-							<div class="plus-count" data-item="skiLesson" data-name="스키 강사">
-								<span class="plus-count-name">스키 강사 <small class="plus-count-price"></small></span>
-								<span class="plus-stepper"><button type="button" data-step="-1" aria-label="스키 강사 한 명 빼기">−</button><output>0</output><button type="button" data-step="1" aria-label="스키 강사 한 명 더하기">+</button></span>
-							</div>
-							<div class="plus-count" data-item="boardLesson" data-name="보드 강사">
-								<span class="plus-count-name">보드 강사 <small class="plus-count-price"></small></span>
-								<span class="plus-stepper"><button type="button" data-step="-1" aria-label="보드 강사 한 명 빼기">−</button><output>0</output><button type="button" data-step="1" aria-label="보드 강사 한 명 더하기">+</button></span>
-							</div>
-						</div>
-						<p class="plus-lesson-note">레벨 1 강사 1명 요금입니다. 최소 3시간, 강사 1명에 1~5명까지 배웁니다.</p>
-					</td>
-				</tr>
-				</tbody>
-			</table>
-		</form>
-		<div class="plus-summary">
-			<p class="plus-summary-day" id="plus-summary-day">주중 요금</p>
-			<ul class="plus-lines" id="plus-lines"></ul>
-			<p class="plus-total" aria-live="polite">예상 견적 <strong id="plus-total">0</strong>원</p>
-			<p class="plus-save" id="plus-save"></p>
-			<button type="button" class="plus-gold" id="plus-open-booking" disabled>선택한 견적사항 바로예약</button>
-			<p class="plus-note">리프트권은 카드 결제가 됩니다.</p>
-		</div>
-		<form class="plus-booking plus-table" id="plus-booking" hidden novalidate>
-			<h3>예약 신청</h3>
-			<table>
-				<tbody>
-				<tr><th scope="row"><label for="plus-name">예약자명</label></th><td><input type="text" id="plus-name" autocomplete="name"></td></tr>
-				<tr><th scope="row"><label for="plus-phone">연락처</label></th><td><input type="tel" id="plus-phone" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000"></td></tr>
-				<tr><th scope="row"><label for="plus-time">방문 예정 시간</label></th><td><select id="plus-time"><option value="">시간 선택</option></select></td></tr>
-				<tr>
-					<th scope="row">결제 방법</th>
-					<td>
-						<span class="plus-choice" role="group" aria-label="결제 방법">
-							<label><input type="radio" name="pay" value="매장에서 결제"><span>매장에서 결제</span></label>
-							<label><input type="radio" name="pay" value="계좌이체"><span>계좌이체</span></label>
-						</span>
-						<p class="plus-account" id="plus-account" hidden>전북은행 063-322-6655 · 예금주 황인호</p>
-					</td>
-				</tr>
-				<tr><th scope="row"><label for="plus-memo">요청 사항</label></th><td><textarea id="plus-memo" placeholder="키·신발 사이즈, 강습 시간 등 (선택)"></textarea></td></tr>
-				</tbody>
-			</table>
-			<p class="plus-error" id="plus-error" role="alert"></p>
-			<button type="submit" class="plus-gold">예약 신청하기</button>
-		</form>
-		<div class="plus-done" id="plus-done" hidden tabindex="-1">
-			<h3>예약 신청이 완료되었습니다</h3>
-			<dl id="plus-result"></dl>
-			<p class="plus-preview-note">미리보기 화면이라 실제로 접수되지는 않았습니다.</p>
-		</div>
+	<div class="plus-top-photos">
+		<img class="is-active" src="img/hero/m-1.jpg" width="780" height="860" alt="빨간색 26/27 신상 스키복을 입은 모델" fetchpriority="high">
+		<img data-src="img/hero/m-2.jpg" width="780" height="860" alt="크림색 26/27 신상 스키복을 입고 스키를 든 모델">
+		<img data-src="img/hero/m-3.jpg" width="780" height="860" alt="하늘색 26/27 신상 스키복을 입은 모델">
+		<img data-src="img/hero/m-4.jpg" width="780" height="860" alt="라임색 26/27 신상 스키복을 입은 모델">
 	</div>
 </section>
-<!-- 개선 끝: 견적 계산기와 예약 신청 -->
+
 
 
 <!--div class="staff_list">
@@ -528,17 +366,162 @@ var g5_cookie_domain = "";
 				</div>
 			</section>
 
-			<!-- 개선: 09. 자주 묻는 질문 -->
+			<!-- 개선: 09. 예약하기 (견적 계산과 예약 신청, 기존 셀프견적·견적신청 폼 대체, 미리보기라 전송하지 않음) -->
+<section class="plus-quote" id="omf">
+	<div class="plus-wrap">
+		<h2 class="plus-sec-title"><span>09.</span>예약하기</h2>
+		<p class="plus-bubble">날짜와 인원만 고르시면 됩니다</p>
+		<p class="plus-quote-lead">고르신 구성의 예상 금액이 함께 나옵니다.<br>예약 신청은 이름과 연락처만 적으시면 됩니다.</p>
+		<form class="plus-table" id="plus-quote-form" novalidate>
+			<table>
+				<tbody>
+				<tr>
+					<th scope="row">이용 날짜</th>
+					<td>
+						<div class="plus-date">
+							<input type="date" id="plus-date" aria-label="이용 날짜">
+							<span class="plus-choice" role="group" aria-label="요금 구분">
+								<label><input type="radio" name="day" value="weekday" checked><span>주중</span></label>
+								<label><input type="radio" name="day" value="weekend"><span>주말</span></label>
+							</span>
+						</div>
+						<p class="plus-hint" id="plus-day-hint">날짜를 고르면 주중·주말 요금이 자동으로 맞춰집니다. 공휴일이면 주말을 눌러 주세요.</p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row">리프트권</th>
+					<td>
+						<span class="plus-choice plus-hours" role="group" aria-label="리프트권 시간">
+							<label><input type="radio" name="hours" value="3"><span>3시간</span></label>
+							<label><input type="radio" name="hours" value="4"><span>4시간</span></label>
+							<label><input type="radio" name="hours" value="6" checked><span>6시간</span></label>
+						</span>
+						<div class="plus-counts">
+							<div class="plus-count" data-item="liftAdult" data-name="리프트 {h}시간 대인">
+								<span class="plus-count-name">대인 <small class="plus-count-price"></small></span>
+								<span class="plus-stepper"><button type="button" data-step="-1" aria-label="리프트 대인 한 명 빼기">−</button><output>0</output><button type="button" data-step="1" aria-label="리프트 대인 한 명 더하기">+</button></span>
+							</div>
+							<div class="plus-count" data-item="liftChild" data-name="리프트 {h}시간 소인">
+								<span class="plus-count-name">소인 <small class="plus-count-price"></small></span>
+								<span class="plus-stepper"><button type="button" data-step="-1" aria-label="리프트 소인 한 명 빼기">−</button><output>0</output><button type="button" data-step="1" aria-label="리프트 소인 한 명 더하기">+</button></span>
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row">장비렌탈</th>
+					<td>
+						<div class="plus-counts">
+							<div class="plus-count" data-item="ski" data-name="스키 장비">
+								<span class="plus-count-name">스키 <small class="plus-count-price"></small></span>
+								<span class="plus-stepper"><button type="button" data-step="-1" aria-label="스키 장비 한 명 빼기">−</button><output>0</output><button type="button" data-step="1" aria-label="스키 장비 한 명 더하기">+</button></span>
+							</div>
+							<div class="plus-count" data-item="board" data-name="보드 장비">
+								<span class="plus-count-name">보드 <small class="plus-count-price"></small></span>
+								<span class="plus-stepper"><button type="button" data-step="-1" aria-label="보드 장비 한 명 빼기">−</button><output>0</output><button type="button" data-step="1" aria-label="보드 장비 한 명 더하기">+</button></span>
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row">의류렌탈</th>
+					<td>
+						<div class="plus-counts">
+							<div class="plus-count" data-item="wear" data-name="신상의류">
+								<span class="plus-count-name">신상의류 <small class="plus-count-price"></small></span>
+								<span class="plus-stepper"><button type="button" data-step="-1" aria-label="신상의류 한 명 빼기">−</button><output>0</output><button type="button" data-step="1" aria-label="신상의류 한 명 더하기">+</button></span>
+							</div>
+							<div class="plus-count" data-item="premium" data-name="프리미엄의류">
+								<span class="plus-count-name">프리미엄의류 <small class="plus-count-price"></small></span>
+								<span class="plus-stepper"><button type="button" data-step="-1" aria-label="프리미엄의류 한 명 빼기">−</button><output>0</output><button type="button" data-step="1" aria-label="프리미엄의류 한 명 더하기">+</button></span>
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row">안전장비</th>
+					<td>
+						<div class="plus-counts">
+							<div class="plus-count" data-item="helmet" data-name="헬멧+고글">
+								<span class="plus-count-name">헬멧+고글 <small class="plus-count-price"></small></span>
+								<span class="plus-stepper"><button type="button" data-step="-1" aria-label="헬멧+고글 한 명 빼기">−</button><output>0</output><button type="button" data-step="1" aria-label="헬멧+고글 한 명 더하기">+</button></span>
+							</div>
+							<div class="plus-count" data-item="guard" data-name="보호대">
+								<span class="plus-count-name">보호대 <small class="plus-count-price"></small></span>
+								<span class="plus-stepper"><button type="button" data-step="-1" aria-label="보호대 한 명 빼기">−</button><output>0</output><button type="button" data-step="1" aria-label="보호대 한 명 더하기">+</button></span>
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row">강습</th>
+					<td>
+						<div class="plus-counts">
+							<div class="plus-count" data-item="skiLesson" data-name="스키 강사">
+								<span class="plus-count-name">스키 강사 <small class="plus-count-price"></small></span>
+								<span class="plus-stepper"><button type="button" data-step="-1" aria-label="스키 강사 한 명 빼기">−</button><output>0</output><button type="button" data-step="1" aria-label="스키 강사 한 명 더하기">+</button></span>
+							</div>
+							<div class="plus-count" data-item="boardLesson" data-name="보드 강사">
+								<span class="plus-count-name">보드 강사 <small class="plus-count-price"></small></span>
+								<span class="plus-stepper"><button type="button" data-step="-1" aria-label="보드 강사 한 명 빼기">−</button><output>0</output><button type="button" data-step="1" aria-label="보드 강사 한 명 더하기">+</button></span>
+							</div>
+						</div>
+						<p class="plus-lesson-note">레벨 1 강사 1명 요금입니다. 최소 3시간, 강사 1명에 1~5명까지 배웁니다.</p>
+					</td>
+				</tr>
+				</tbody>
+			</table>
+		</form>
+		<div class="plus-summary">
+			<p class="plus-summary-day" id="plus-summary-day">주중 요금</p>
+			<ul class="plus-lines" id="plus-lines"></ul>
+			<p class="plus-total" aria-live="polite">예상 견적 <strong id="plus-total">0</strong>원</p>
+			<button type="button" class="plus-gold" id="plus-open-booking" disabled>선택한 견적사항 바로예약</button>
+			<p class="plus-note">리프트권은 카드 결제가 됩니다.</p>
+		</div>
+		<form class="plus-booking plus-table" id="plus-booking" hidden novalidate>
+			<h3>예약 신청</h3>
+			<table>
+				<tbody>
+				<tr><th scope="row"><label for="plus-name">예약자명</label></th><td><input type="text" id="plus-name" autocomplete="name"></td></tr>
+				<tr><th scope="row"><label for="plus-phone">연락처</label></th><td><input type="tel" id="plus-phone" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000"></td></tr>
+				<tr><th scope="row"><label for="plus-time">방문 예정 시간</label></th><td><select id="plus-time"><option value="">시간 선택</option></select></td></tr>
+				<tr>
+					<th scope="row">결제 방법</th>
+					<td>
+						<span class="plus-choice" role="group" aria-label="결제 방법">
+							<label><input type="radio" name="pay" value="매장에서 결제"><span>매장에서 결제</span></label>
+							<label><input type="radio" name="pay" value="계좌이체"><span>계좌이체</span></label>
+						</span>
+						<p class="plus-account" id="plus-account" hidden>전북은행 063-322-6655 · 예금주 황인호</p>
+					</td>
+				</tr>
+				<tr><th scope="row"><label for="plus-memo">요청 사항</label></th><td><textarea id="plus-memo" placeholder="키·신발 사이즈, 강습 시간 등 (선택)"></textarea></td></tr>
+				</tbody>
+			</table>
+			<p class="plus-error" id="plus-error" role="alert"></p>
+			<button type="submit" class="plus-gold">예약 신청하기</button>
+		</form>
+		<div class="plus-done" id="plus-done" hidden tabindex="-1">
+			<h3>예약 신청이 완료되었습니다</h3>
+			<dl id="plus-result"></dl>
+			<p class="plus-preview-note">미리보기 화면이라 실제로 접수되지는 않았습니다.</p>
+		</div>
+	</div>
+</section>
+			<!-- 개선 끝: 09. 예약하기 -->
+
+			<!-- 개선: 10. 자주 묻는 질문 -->
 			<section class="plus-sec" id="plus-faq">
-				<h2 class="plus-sec-title"><span>09.</span>자주 묻는 질문</h2>
+				<h2 class="plus-sec-title"><span>10.</span>자주 묻는 질문</h2>
 				<p class="plus-bubble">예약 전에 궁금한 점이 있으신가요?</p>
 				<div class="plus-faq">
-					<details><summary>결제는 어떻게 하나요?</summary><p>리프트권은 카드로 결제하실 수 있습니다. 계좌이체는 전북은행 063-322-6655(예금주 황인호)로 보내 주세요.</p></details>
-					<details><summary>리프트권이 다른 곳보다 비싸면요?</summary><p>국가대표에서 산 리프트권이 최저가가 아니면 100% 환불해 드립니다.</p></details>
-					<details><summary>리프트권 이용 시간은 언제부터 계산되나요?</summary><p>게이트를 처음 통과한 시각부터 계산됩니다. 이용 시간이 정설 시간과 겹치면 정설 시간만큼 늘어납니다.</p></details>
 					<details><summary>장비와 의류는 얼마나 새것인가요?</summary><p>장비는 고객의 안전을 위해 1~2년 주기로 교체합니다. 의류는 신상 의류가 아니면 100% 환불해 드리는 신상의류 보상제를 실시합니다.</p></details>
 					<details><summary>강습은 어떻게 진행되나요?</summary><p>최소 3시간이며 1:1부터 1:5까지 가능합니다. 비용은 강사 1명 기준이고, 스키와 보드 강습은 함께 진행하지 않으며 다른 고객과 섞어서 진행하지도 않습니다.</p></details>
 					<details><summary>헬멧과 고글은 꼭 써야 하나요?</summary><p>헬멧과 고글은 넘어졌을 때 뇌손상을 줄여 주는 최소한의 안전장비입니다. 보드를 타신다면 엉덩이 충격을 줄여 주는 보호대도 함께 쓰세요. 헬멧과 고글은 매년 새 제품으로 바꾸고, 고글·헬멧·보호대는 살균소독기로 소독합니다.</p></details>
+					<details><summary>결제는 어떻게 하나요?</summary><p>리프트권은 카드로 결제하실 수 있습니다. 계좌이체는 전북은행 063-322-6655(예금주 황인호)로 보내 주세요.</p></details>
+					<details><summary>리프트권 이용 시간은 언제부터 계산되나요?</summary><p>게이트를 처음 통과한 시각부터 계산됩니다. 이용 시간이 정설 시간과 겹치면 정설 시간만큼 늘어납니다.</p></details>
+					<details><summary>리프트권이 다른 곳보다 비싸면요?</summary><p>국가대표에서 산 리프트권이 최저가가 아니면 100% 환불해 드립니다.</p></details>
 					<details><summary>숙소 할인도 되나요?</summary><p>국가대표에서 예약하시면 제휴 펜션 할인 쿠폰을 보내 드립니다. 쿠폰을 캡처해 숙박업소에 보내고 전화로 예약하시면 됩니다.</p></details>
 					<details><summary>예약 내용은 어디서 확인하나요?</summary><p><a href="https://www.okmuju.com/bbs/board.php?bo_table=08">예약확인 게시판</a>에서 확인하시거나 010-6484-3246으로 전화 주세요.</p></details>
 				</div>
@@ -659,7 +642,7 @@ $(function() {
 <nav class="plus-mbar" aria-label="빠른 연락">
 	<a href="tel:010-6484-3246">전화</a>
 	<a href="https://pf.kakao.com/_cyxdZV" target="_blank" rel="noopener">카톡</a>
-	<a href="#omf" class="plus-mbar-main" id="plus-mbar-main">견적·예약</a>
+	<a href="#omf" class="plus-mbar-main" id="plus-mbar-main">예약하기</a>
 </nav>
 <script src="okmuju-plus.js"></script>
 </body>
