@@ -1,0 +1,211 @@
+@charset "utf-8";
+
+.video_visual { position:relative;  }
+.video_wrap{position:relative;width:100%;height:100vh;overflow:hidden;background:#000}
+.video_visual .video_wrap iframe {position:absolute;z-index:0;left:0;top:0;width:100%;min-width:100vw;height:auto;opacity:.3;}
+.video_visual .video_wrap .mo_visual{display:none;opacity:.3}
+.video_visual .visual_txt{position:absolute;z-index:1;left:0;top:calc(55% + 52px);width:100%;color:#fff;text-align:left;transform:translateY(-50%); z-index:99; }
+.video_visual .visual_txt .tit{width:1400px;margin:0 auto;font-size:40px;letter-spacing:-5px;line-height:1.5}
+.video_visual .visual_txt .tit span{display:inline-block;line-height:60px;color:#18a8f1;}
+/*.video_visual .visual_txt .tit span{display:inline-block;line-height:60px;background:#3272E9} */
+.video_visual .visual_txt .con{margin:0px auto;width:1400px;font-size:25px;font-weight:400;line-height:1.5}
+.video_visual .visual_txt .con1{margin:0px auto;width:1400px;font-size:30px;font-weight:400;line-height:1.5}
+/*.video_visual .visual_txt .con span:not(.imp) {font-weight:600;text-decoration:underline;text-underline-position:under}
+.video_visual .visual_txt .con span.imp {display:inline-block;font-weight:600;background:#3272E9}*/
+.video_visual .visual_txt .con span:not(.imp) {display:inline-block;font-weight:600;color:#18a8f1}
+.video_visual .visual_txt .con span.imp {display:inline-block;font-weight:600;color:#18a8f1}
+.video_visual .visual_txt button{display:block;width:60px;height:60px;margin:0 auto;border-radius:50%;background:#00B0FF url(https://www.okmuju.com/themes/isanghan/images/ico/ico_result_go.svg) no-repeat center;background-size:12px}
+
+.video_visual .main_mask { position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.30); z-index:2; }
+
+#main_visual {position:relative;width:100%;height:100vh;overflow:hidden;background:#000}
+#main_visual .visual_img { height:100%; background-repeat:no-repeat; background-size:cover; background-position:top center; }
+#main_visual .img1 { background-image:url('../img/2026/p/1.jpg'); }
+#main_visual .img2 { background-image:url('../img/2026/p/2.jpg'); }
+#main_visual .img3 { background-image:url('../img/2026/p/3.jpg'); }
+#main_visual .img4 { background-image:url('../img/2026/p/4.jpg'); }
+#main_visual .img5 { background-image:url('../img/2026/p/5.jpg'); }
+#main_visual .img6 { background-image:url('../img/2026/p/6.jpg'); }
+#main_visual .img7 { background-image:url('../img/2026/p/7.jpg'); }
+#main_visual .img8 { background-image:url('../img/2026/p/8.jpg'); }
+#main_visual .img9 { background-image:url('../img/2026/p/9.jpg'); }
+
+.staff_list {}
+.staff_list h2 { max-width:1000px; margin:0 auto; }
+
+.staff_list .container { max-width:1000px; margin:50px auto;  overflow:hidden;}
+.ms05_count ul { }
+.ms05_count ul li { text-align:center; }
+.ms05_count .ms05_txt {font-size:25px; background:url('https://www.okmuju.com/theme/html/img/today_btn.png') no-repeat bottom center; padding-bottom:30px; }
+.ms05_count .counter {font-size:85px; color:#000; font-weight:800;}
+.staff_list .pro_wrap {clear:both; padding-top:30px; text-align:center; }
+
+.visual {}
+
+.ms01 {margin:0 auto;}
+
+.youtubeWrap {
+	position: relative;
+	width: 100%;
+	padding-bottom: 56.25%;
+}
+
+.youtubeWrap iframe {
+	position: absolute;
+	width: 100%;
+	height: 100%;
+}
+
+.ms02 {}
+
+.ms03 { text-align:center; }
+.ms03 .inner { background:#f5f5f5; padding:150px 0 0;   }
+.ms03 h2 { margin-bottom:50px; } 
+.ms03 ul { display:inline-block;margin-bottom:150px;  }
+.ms03 ul:after {clear:both; content:''; display:block;}
+.ms03 li { float:left; }
+.ms03 li+li { margin-left:20px; }
+
+.ms04 {}
+.ms04 .inner {padding:0; text-align:center; overflow:hidden;}
+/*
+.ms05 {width:100%;}
+.ms05 .inner { background-color:#f5f5f5;  padding:80px 0 0; overflow:hidden;}
+.ms05_count {}
+.ms05_count ul li {float:left; width:33%; text-align:center;}
+.ms05_count .ms05_txt {font-size:25px; background:url('https://www.okmuju.com/theme/html/img/today_btn.png') no-repeat bottom center; padding-bottom:30px; }
+.ms05_count .counter {font-size:85px; color:#000; font-weight:800;}
+.ms05 .pro_wrap {clear:both; padding-top:30px; text-align:center; }
+*/
+
+/* ✅ ul을 그리드 컨테이너로 */
+.ms15 ul {
+  display:grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); /* 기본 3열 */
+  gap:20px;             /* 아이템 간 간격 */
+  justify-content:center;
+  padding:0;
+  margin:0 auto;
+  list-style:none;
+  max-width:950px; 
+}
+
+/* 기본 li 스타일 */
+.ms15 ul li {
+  /* float, margin-left 필요 없음 */
+}
+
+/* ✅ full 클래스가 붙으면 한 줄 꽉 차게 */
+.ms15 ul li.full {
+  grid-column: 1 / -1;  /* 양쪽 전체 컬럼 span */
+}
+
+/* 이미지 정렬 */
+.ms15 ul li img {
+  max-width:100%;
+  height:auto;
+  display:block;
+  margin:0 auto;
+}
+
+.ms12 {width:100%;}
+.ms12 .inner { position:relative; }
+.ms12 .counter { position:absolute; left:290px; top:488px; width:400px; font-size:95px; color:#000; font-weight:800; z-index:9; text-align:center; }
+
+.ms13 {clear:both; overflow:hidden; padding:100px 0; }
+.ms13 .inner {}
+.ms13 .inner h2 {padding-bottom:30px;}
+.ms13 .tb_request {font-size:17px; border-top:2px solid #222; width:50%; text-align:center; border-collapse:collapse;border-spacing:0; margin-bottom:40px; float:left;}
+.ms13 .tb_request tr {border-bottom:1px solid #ccc;}
+.ms13 .tb_request td {height:60px;}
+.ms13 .tb_request .tb_tit {color:#425e8e;}
+.ms13 .tb_request .mid_gy {background:#fafafa;}
+
+.ms13 .tb_request02 {}
+.ms13 .tb_request02:last-child .tb_list {border-left:1px solid #ccc}
+.ms13 .tb_request02 .tb_list {padding:0 15px; border-bottom:1px solid #ccc}
+.ms13 .tb_request02 .tb_list:nth-child(2n) {background:#fafafa}
+.ms13 .tb_request02 .tb_list .tb_inner:after {clear:both; content:''; display:block;}
+.ms13 .tb_request02 .tb_list .tb_inner > ul {width:50%; float:left}
+.ms13 .tb_request02 .tb_list .tb_inner > ul:after {clear:both; content:''; display:block;}
+.ms13 .tb_request02 .tb_list .tb_inner > ul:first-child {width:25%}
+.ms13 .tb_request02 .tb_list .tb_inner > ul:last-child {width:25%}
+.ms13 .tb_request02 .tb_list .tb_inner > ul li {width:50%; float:left; height:60px; line-height:60px;}
+
+.ms13 .ms13_btn {width:220px; height:40px; margin:0 auto; background:#222; color:#fff; text-align:center; padding-top:12px; font-size:17px; clear:both;}
+.ms13 .ms13_btn a {color:#fff;}
+
+#left_bar {border-left:1px solid #ccc;}
+.txt_right {text-align:right;}
+.txt_left {text-align:left;}
+
+.skiSlider { position:relative; max-height:750px; z-index:-1;}
+
+.ms16 { margin-top:50px; }
+#daumRoughmapContainer1639489135756 { max-width:1000px; margin:0 auto; width:100%; height:500px; }
+
+
+/*
+.ms05 .pro_depth01 {margin:0 auto; clear:both; margin-bottom:40px; overflow:hidden;}
+.ms05 .pro_depth01 li {float:left; margin:0 20px;}
+.ms05 .pro_depth02 {width:250px;}
+.ms05 .pro_depth02 img {padding-bottom:20px;}
+.ms05 .pro_name {font-size:22px; border-top:2px solid #222;  margin-top:20px; padding-top:5px;}
+.ms05 .pro_detail {text-align:left; padding-top:10px; line-height:20px;}
+.ms05 #depth_1_1 {width:870px;}
+
+.ms05_detail_wrap {overflow:hidden; margin:80px 0 40px 0;}
+.ms05_detail_wrap #largeImg {height:580px; padding-bottom:20px;}
+.ms05_detail_wrap #largeImg img {height:580px; width:1200px;}
+.ms05_detail_wrap .thumbs a {padding-right:10px;}
+.ms05_detail_wrap .thumbs a:last-child {padding-right:0;}
+.ms05_detail_wrap .more_btn {text-align:center; border:1px solid #222; width:220px; height:40px; margin:0 auto; margin-top:40px; padding-top:12px; font-size:17px;}
+
+.ms05_detail_wrap .thumbs a{display:inline-block; width:160px; height:117px;}
+.ms05_detail_wrap .thumbs a img{width:100%;}
+*/
+
+
+/*하단견적문의*/
+#ft_fix { position:fixed; bottom:0; left:0; width:100%; height:110px; background:#3a68f3; z-index:9999;} 
+#ft_fix .f_quick_in{width:1200px; margin:0 auto; overflow:hidden;}
+#ft_fix .f_quick_in .title_wrap{float:left; width:167px; line-height:110px;}
+#ft_fix .f_quick_in .title_wrap h2{font-size:30px; color:#fff; font-weight:300; position:relative; padding-left:34px;}
+#ft_fix .f_quick_in .title_wrap h2::before{content:""; display:block; width:24px; height:32px; position:absolute; top:50%; margin-top:-16px; left:0; background:url(https://www.okmuju.com/html/img/f_quick_ico.png);}
+#ft_fix .f_quick_in .form_wrap{float:left;}
+#ft_fix .f_quick_in .form_wrap li{float:left; margin-right:10px; padding-top:34px;}
+#ft_fix .f_quick_in .form_wrap li.f_quick_btn{margin-right:0;}
+#ft_fix .f_quick_in .form_wrap li.f_quick_btn button{border:none; background:#001f64; width:103px; height:45px; color:#fff; font-size:14px;}
+#ft_fix .f_quick_in .form_wrap input,
+#ft_fix .f_quick_in .form_wrap select,
+#ft_fix .f_quick_in .form_wrap textarea{height:45px; border:none; background:#fff; padding:0; margin:0; font-size:13px; line-height:45px; box-sizing:border-box; color:#222; padding-left:5px;}
+#ft_fix .f_quick_in .form_wrap textarea{line-height:20px; padding-top:12px;}
+#ft_fix .f_quick_in .form_wrap .name{width:90px;}
+#ft_fix .f_quick_in .form_wrap .hp,
+#ft_fix .f_quick_in .form_wrap .frm,
+#ft_fix .f_quick_in .form_wrap .lift_k,
+#ft_fix .f_quick_in .form_wrap .memo{width:80px;}
+#ft_fix .f_quick_in .form_wrap .lift{width:150px;}
+#ft_fix .f_quick_in .form_wrap .date{width:100px;}
+
+#ft_fix .f_quick_in .form_wrap li { padding-top: 12px; }
+#ft_fix .national-sms-captcha {
+    clear: both;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-top: 5px;
+}
+#ft_fix .national-sms-captcha img { height: 34px; width: auto; }
+#ft_fix .form_wrap .national-sms-captcha input {
+    width: 84px;
+    height: 32px;
+    line-height: 32px;
+}
+#ft_fix .national-captcha-refresh {
+    min-height: 32px;
+    padding: 0 8px;
+    border: 0;
+    background: #001f64;
+    color: #fff;
+}
