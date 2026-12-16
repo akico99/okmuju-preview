@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>국가대표스키샵 | 무주리조트 입구 첫 번째 렌탈샵</title>
+<meta name="description" content="무주리조트 리프트권·장비·의류 렌탈. 리프트권이 최저가가 아니면 100% 환불해 드립니다. 날짜와 인원만 넣으면 총액을 바로 확인할 수 있습니다.">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,600;1,700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#quote">견적 계산으로 바로가기</a>
+
+<aside class="event-bar">
+	<div class="wrap event-inner">
+		<p><strong>개장 할인</strong><span class="event-date">12월 18일까지</span>리프트 6시간권 <b>35,000원</b>부터<span class="event-more"> · 슬로프 2면 이하 35,000원, 3면 이하 45,000원 · 중복 할인 불가</span></p>
+		<a href="tel:010-6484-3246">전화 문의</a>
+	</div>
+</aside>
+
+<header class="site-header">
+	<div class="wrap header-inner">
+		<a class="logo" href="./"><img src="../theme/okmuju_2023/img/mobile/m_logo.png" alt="국가대표스키샵" width="241" height="46"></a>
+		<nav class="main-nav" aria-label="주요 메뉴">
+			<a href="#quote">견적</a>
+			<a href="#price">가격표</a>
+			<a href="#store">매장</a>
+			<a href="#guide">이용 안내</a>
+			<a href="#location">오시는 길</a>
+		</nav>
+		<a class="header-tel" href="tel:010-6484-3246">010-6484-3246</a>
+		<a class="btn btn-primary header-cta" href="#quote">예약하기</a>
+	</div>
+</header>
+
+<main>
+
+<section class="hero">
+	<div class="wrap hero-inner">
+		<div class="hero-text">
+			<p class="eyebrow">무주리조트 입구 · 리조트삼거리 첫 번째 렌탈샵</p>
+			<h1><span>리프트권, 최저가가 아니면</span> <span><em>100% 환불</em>해 드립니다.</span></h1>
+			<p class="hero-lead">리프트권부터 장비·의류·헬멧까지 한 곳에서 준비하세요. 날짜와 인원만 넣으면 총액이 바로 나옵니다.</p>
+			<dl class="hero-price">
+				<dt>리프트 6시간권 대인</dt>
+				<dd><span class="price-now">주중 61,000원</span><span class="price-sep">·</span><span class="price-now">주말 71,000원</span></dd>
+				<dd class="price-list">정가 주중 83,000원 · 주말 97,000원</dd>
+			</dl>
+			<div class="hero-actions">
+				<a class="btn btn-primary btn-large" href="#quote">날짜·인원 넣고 견적 보기</a>
+				<a class="btn btn-line btn-large" href="https://pf.kakao.com/_cyxdZV" target="_blank" rel="noopener">카톡 상담</a>
+			</div>
+			<ul class="hero-proof">
+				<li><a href="https://m.place.naver.com/place/13208859/review/visitor" target="_blank" rel="noopener"><span class="star">★ 4.93</span> 네이버 방문자 리뷰 660건</a><small>2026.12.16 기준</small></li>
+				<li><span>리프트권 할인 판매량</span> 8년 연속 1위</li>
+			</ul>
+		</div>
+		<figure class="hero-photo">
+			<img src="img/hero-store.jpg" alt="국가대표스키샵 매장 안 렌탈 의류 진열대" width="880" height="1100" fetchpriority="high">
+		</figure>
+	</div>
+</section>
+
+<section class="quote section" id="quote" aria-labelledby="quote-title">
+	<div class="wrap">
+		<header class="section-head">
+			<p class="label">Quick quote</p>
+			<h2 id="quote-title">일행 견적, 바로 계산해 보세요</h2>
+			<p>고른 항목만 더해서 보여 드립니다. 예약 신청은 이름과 연락처면 됩니다.</p>
+		</header>
+
+		<div class="quote-grid">
+			<form class="quote-options" id="quote-form" novalidate>
+				<fieldset class="q-group">
+					<legend>이용일</legend>
+					<div class="q-date">
+						<label class="sr-only" for="visit-date">이용 날짜</label>
+						<input type="date" id="visit-date" name="visit_date">
+						<div class="segmented" role="group" aria-label="요금 구분">
+							<button type="button" data-day="0" aria-pressed="true">주중</button>
+							<button type="button" data-day="1" aria-pressed="false">주말</button>
+						</div>
+					</div>
+					<p class="q-hint" id="day-hint">날짜를 고르면 주중·주말 요금이 자동으로 맞춰집니다. 공휴일은 주말 요금입니다.</p>
+				</fieldset>
+
+				<fieldset class="q-group">
+					<legend>리프트권</legend>
+					<div class="segmented segmented-wide" role="group" aria-label="리프트권 시간">
+						<button type="button" data-hours="3" aria-pressed="false">3시간</button>
+						<button type="button" data-hours="4" aria-pressed="false">4시간</button>
+						<button type="button" data-hours="6" aria-pressed="true">6시간</button>
+					</div>
+					<ul class="q-rows">
+						<li class="q-row" data-row data-lift="adult" data-name="리프트권 대인">
+							<div class="q-row-label"><strong>대인</strong><span data-price-label></span></div>
+							<div class="stepper"><button type="button" data-step="-1" aria-label="리프트권 대인 한 명 빼기">−</button><input type="number" min="0" max="30" value="0" inputmode="numeric" aria-label="리프트권 대인 인원"><button type="button" data-step="1" aria-label="리프트권 대인 한 명 더하기">+</button></div>
+						</li>
+						<li class="q-row" data-row data-lift="child" data-name="리프트권 소인">
+							<div class="q-row-label"><strong>소인</strong><span data-price-label></span></div>
+							<div class="stepper"><button type="button" data-step="-1" aria-label="리프트권 소인 한 명 빼기">−</button><input type="number" min="0" max="30" value="0" inputmode="numeric" aria-label="리프트권 소인 인원"><button type="button" data-step="1" aria-label="리프트권 소인 한 명 더하기">+</button></div>
+						</li>
+					</ul>
+				</fieldset>
+
+				<fieldset class="q-group">
+					<legend>장비·의류 렌탈</legend>
+					<ul class="q-rows">
+						<li class="q-row" data-row data-name="스키 장비" data-weekday="20000" data-weekend="20000">
+							<div class="q-row-label"><strong>스키 장비</strong><span data-price-label></span></div>
+							<div class="stepper"><button type="button" data-step="-1" aria-label="스키 장비 하나 빼기">−</button><input type="number" min="0" max="30" value="0" inputmode="numeric" aria-label="스키 장비 인원"><button type="button" data-step="1" aria-label="스키 장비 하나 더하기">+</button></div>
+						</li>
+						<li class="q-row" data-row data-name="보드 장비" data-weekday="20000" data-weekend="20000">
+							<div class="q-row-label"><strong>보드 장비</strong><span data-price-label></span></div>
+							<div class="stepper"><button type="button" data-step="-1" aria-label="보드 장비 하나 빼기">−</button><input type="number" min="0" max="30" value="0" inputmode="numeric" aria-label="보드 장비 인원"><button type="button" data-step="1" aria-label="보드 장비 하나 더하기">+</button></div>
+						</li>
+						<li class="q-row" data-row data-name="신상 의류" data-weekday="20000" data-weekend="25000">
+							<div class="q-row-label"><strong>신상 의류</strong><span data-price-label></span></div>
+							<div class="stepper"><button type="button" data-step="-1" aria-label="신상 의류 하나 빼기">−</button><input type="number" min="0" max="30" value="0" inputmode="numeric" aria-label="신상 의류 인원"><button type="button" data-step="1" aria-label="신상 의류 하나 더하기">+</button></div>
+						</li>
+						<li class="q-row" data-row data-name="프리미엄 의류" data-weekday="25000" data-weekend="30000">
+							<div class="q-row-label"><strong>프리미엄 의류</strong><span data-price-label></span></div>
+							<div class="stepper"><button type="button" data-step="-1" aria-label="프리미엄 의류 하나 빼기">−</button><input type="number" min="0" max="30" value="0" inputmode="numeric" aria-label="프리미엄 의류 인원"><button type="button" data-step="1" aria-label="프리미엄 의류 하나 더하기">+</button></div>
+						</li>
+						<li class="q-row" data-row data-name="헬멧+고글" data-weekday="15000" data-weekend="15000">
+							<div class="q-row-label"><strong>헬멧+고글</strong><span data-price-label></span></div>
+							<div class="stepper"><button type="button" data-step="-1" aria-label="헬멧과 고글 하나 빼기">−</button><input type="number" min="0" max="30" value="0" inputmode="numeric" aria-label="헬멧과 고글 인원"><button type="button" data-step="1" aria-label="헬멧과 고글 하나 더하기">+</button></div>
+						</li>
+						<li class="q-row" data-row data-name="보호대" data-weekday="5000" data-weekend="5000">
+							<div class="q-row-label"><strong>보호대</strong><span data-price-label></span></div>
+							<div class="stepper"><button type="button" data-step="-1" aria-label="보호대 하나 빼기">−</button><input type="number" min="0" max="30" value="0" inputmode="numeric" aria-label="보호대 인원"><button type="button" data-step="1" aria-label="보호대 하나 더하기">+</button></div>
+						</li>
+					</ul>
+				</fieldset>
+
+				<fieldset class="q-group">
+					<legend>강습 <small>강사 1명당 · 최소 3시간 · 1:1~1:5</small></legend>
+					<ul class="q-rows">
+						<li class="q-row" data-row data-name="강습(레벨 1)" data-weekday="170000" data-weekend="170000">
+							<div class="q-row-label"><strong>강사 · 레벨 1</strong><span data-price-label></span></div>
+							<div class="stepper"><button type="button" data-step="-1" aria-label="강사 한 명 빼기">−</button><input type="number" min="0" max="10" value="0" inputmode="numeric" aria-label="강사 인원"><button type="button" data-step="1" aria-label="강사 한 명 더하기">+</button></div>
+						</li>
+					</ul>
+				</fieldset>
+			</form>
+
+			<aside class="quote-summary" aria-labelledby="summary-title">
+				<div class="summary-card">
+					<h3 id="summary-title">예상 금액</h3>
+					<p class="summary-meta" id="summary-meta">주중 요금</p>
+					<ul class="summary-lines" id="summary-lines">
+						<li class="summary-empty">항목을 고르면 여기에 더해집니다.</li>
+					</ul>
+					<p class="summary-total"><span>합계</span><output id="summary-total" aria-live="polite">0원</output></p>
+					<p class="summary-save" id="summary-save" hidden></p>
+					<button type="button" class="btn btn-primary btn-block btn-large" id="open-booking" disabled>이 구성으로 예약 신청</button>
+					<p class="summary-note">리프트권은 카드 결제도 됩니다.</p>
+				</div>
+
+				<form class="booking" id="booking" hidden novalidate>
+					<h3>예약 신청</h3>
+					<div class="field">
+						<label for="booking-name">예약자 이름</label>
+						<input id="booking-name" name="name" autocomplete="name" required>
+					</div>
+					<div class="field">
+						<label for="booking-phone">연락처</label>
+						<input id="booking-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" required>
+					</div>
+					<div class="field">
+						<label for="booking-time">방문 예정 시간</label>
+						<select id="booking-time" name="time" required>
+							<option value="">선택</option>
+						</select>
+					</div>
+					<fieldset class="field">
+						<legend>결제 방법</legend>
+						<div class="choice-row">
+							<label><input type="radio" name="pay" value="매장에서 카드 결제" required> 매장에서 카드 결제</label>
+							<label><input type="radio" name="pay" value="계좌이체"> 계좌이체</label>
+						</div>
+						<p class="account" id="account" hidden>전북은행 063-322-6655 · 예금주 황인호</p>
+					</fieldset>
+					<div class="field">
+						<label for="booking-memo">요청 사항 <small>선택</small></label>
+						<textarea id="booking-memo" name="memo" rows="2" placeholder="키·신발 사이즈, 강습 시간 등"></textarea>
+					</div>
+					<p class="form-error" id="booking-error" role="alert"></p>
+					<button type="submit" class="btn btn-primary btn-block btn-large">예약 신청하기</button>
+					<p class="summary-note">신청하시면 확인 후 연락드립니다.</p>
+				</form>
+
+				<div class="booking-done" id="booking-done" hidden tabindex="-1">
+					<h3>예약 신청이 완료되었습니다</h3>
+					<dl id="booking-result"></dl>
+					<p class="preview-note">미리보기 화면이라 실제로 접수되지는 않았습니다.</p>
+				</div>
+			</aside>
+		</div>
+	</div>
+</section>
+
+<section class="promise section" id="promise" aria-labelledby="promise-title">
+	<div class="wrap">
+		<header class="section-head">
+			<p class="label">Our promise</p>
+			<h2 id="promise-title">국가대표가 약속하는 세 가지</h2>
+		</header>
+		<ol class="promise-list">
+			<li>
+				<img src="img/promise-lift.jpg" alt="무주리조트 슬로프와 리프트" width="450" height="345" loading="lazy">
+				<span class="promise-num">01</span>
+				<h3>리프트권 최저가 보상</h3>
+				<p>국가대표에서 산 리프트권이 최저가가 아니면 100% 환불해 드립니다. 카드 결제도 됩니다.</p>
+			</li>
+			<li>
+				<img src="img/promise-wear.jpg" alt="색상별로 걸린 신상 렌탈 의류" width="720" height="540" loading="lazy">
+				<span class="promise-num">02</span>
+				<h3>신상 의류 보상</h3>
+				<p>제공하는 의류가 신상 의류가 아니면 100% 환불해 드리는 신상의류보상제를 실시합니다.</p>
+			</li>
+			<li>
+				<img src="img/promise-gear.jpg" alt="렌탈용 살로몬 스키 장비" width="720" height="540" loading="lazy">
+				<span class="promise-num">03</span>
+				<h3>1~2년 주기로 바꾸는 장비</h3>
+				<p>고객의 안전을 위해 장비는 1~2년 주기로 교체하고, 헬멧과 고글은 매년 새 제품으로 바꿉니다. 고글·헬멧·보호대는 살균소독기로 소독합니다.</p>
+			</li>
+		</ol>
+	</div>
+</section>
+
+<section class="price section" id="price" aria-labelledby="price-title">
+	<div class="wrap">
+		<header class="section-head">
+			<p class="label">Price 2026/27</p>
+			<h2 id="price-title">가격표</h2>
+		</header>
+
+		<div class="price-grid">
+			<div class="price-block">
+				<h3>리프트권 <small>1인</small></h3>
+				<table class="price-table">
+					<thead><tr><th scope="col">시간권</th><th scope="col" class="kind">구분</th><th scope="col">주중</th><th scope="col">주말</th></tr></thead>
+					<tbody>
+						<tr><th scope="rowgroup" rowspan="2">3시간</th><td class="kind">대인</td><td><s>63,000</s> 46,000</td><td><s>77,000</s> 56,000</td></tr>
+						<tr><td class="kind">소인</td><td><s>50,000</s> 37,000</td><td><s>61,000</s> 45,000</td></tr>
+						<tr class="group-start"><th scope="rowgroup" rowspan="2">4시간</th><td class="kind">대인</td><td><s>73,000</s> 53,000</td><td><s>87,000</s> 64,000</td></tr>
+						<tr><td class="kind">소인</td><td><s>58,000</s> 42,000</td><td><s>69,000</s> 50,000</td></tr>
+						<tr class="group-start"><th scope="rowgroup" rowspan="2">6시간</th><td class="kind">대인</td><td><s>83,000</s> 61,000</td><td><s>97,000</s> 71,000</td></tr>
+						<tr><td class="kind">소인</td><td><s>66,000</s> 48,000</td><td><s>77,000</s> 56,000</td></tr>
+					</tbody>
+				</table>
+				<p class="table-note">26/27시즌은 시간제로 운영됩니다. 게이트를 처음 통과한 시각부터 이용 시간이 적용되고, 정설 시간과 겹치면 그만큼 이용 시간이 늘어납니다.</p>
+			</div>
+
+			<div class="price-block">
+				<h3>장비·의류·안전장비 <small>1인</small></h3>
+				<table class="price-table">
+					<thead><tr><th scope="col">품목</th><th scope="col">주중</th><th scope="col">주말</th></tr></thead>
+					<tbody>
+						<tr><th scope="row">스키 장비</th><td>20,000</td><td>20,000</td></tr>
+						<tr><th scope="row">보드 장비</th><td>20,000</td><td>20,000</td></tr>
+						<tr><th scope="row">신상 의류</th><td>20,000</td><td>25,000</td></tr>
+						<tr><th scope="row">프리미엄 의류</th><td>25,000</td><td>30,000</td></tr>
+						<tr><th scope="row">헬멧+고글</th><td colspan="2">15,000</td></tr>
+						<tr><th scope="row">헬멧 또는 고글</th><td colspan="2">각 10,000</td></tr>
+						<tr><th scope="row">보호대</th><td colspan="2">5,000</td></tr>
+					</tbody>
+				</table>
+
+				<h3 class="price-sub">강습 <small>강사 1명당</small></h3>
+				<table class="price-table">
+					<tbody>
+						<tr><th scope="row">레벨 1</th><td>170,000</td></tr>
+						<tr><th scope="row">레벨 2</th><td>220,000</td></tr>
+					</tbody>
+				</table>
+				<p class="table-note">강습은 최소 3시간이며 1:1부터 1:5까지 가능합니다. 스키와 보드는 따로 진행하고, 다른 고객과 함께 진행하지 않습니다. <a href="http://sbski.co.kr/" target="_blank" rel="noopener">강사 선택·강습 예약</a></p>
+			</div>
+		</div>
+		<p class="price-unit">단위: 원</p>
+	</div>
+</section>
+
+<section class="store section" id="store" aria-labelledby="store-title">
+	<div class="wrap">
+		<header class="section-head">
+			<p class="label">Inside the shop</p>
+			<h2 id="store-title">오시기 전에 매장을 먼저 보세요</h2>
+		</header>
+	</div>
+	<ul class="gallery" aria-label="매장 사진">
+		<li><img src="img/store-1.jpg" alt="렌탈 스키 진열대" width="600" height="800" loading="lazy"><span>스키</span></li>
+		<li><img src="img/store-2.jpg" alt="렌탈 스노보드 진열대" width="600" height="800" loading="lazy"><span>보드</span></li>
+		<li><img src="img/store-3.jpg" alt="보드 부츠 선반" width="600" height="800" loading="lazy"><span>부츠</span></li>
+		<li><img src="img/store-4.jpg" alt="헬멧 진열대" width="600" height="800" loading="lazy"><span>헬멧</span></li>
+		<li><img src="img/store-5.jpg" alt="색상별 렌탈 의류 진열" width="600" height="800" loading="lazy"><span>의류</span></li>
+		<li><img src="img/store-6.jpg" alt="렌탈 의류 매장 통로" width="600" height="800" loading="lazy"><span>의류</span></li>
+		<li><img src="img/store-7.jpg" alt="살균소독기로 장비를 소독하는 모습" width="562" height="750" loading="lazy"><span>소독</span></li>
+	</ul>
+
+	<div class="wrap">
+		<h3 class="look-title">26/27 렌탈 의류</h3>
+	</div>
+	<ul class="gallery gallery-look" aria-label="26/27 렌탈 의류">
+		<li><img src="img/look-1.jpg" alt="하늘색 스키복" width="420" height="682" loading="lazy"></li>
+		<li><img src="img/look-2.jpg" alt="베이지 스키복" width="420" height="682" loading="lazy"></li>
+		<li><img src="img/look-3.jpg" alt="빨강·흰색 스키복" width="420" height="682" loading="lazy"></li>
+		<li><img src="img/look-4.jpg" alt="형광 노랑 스키복" width="420" height="682" loading="lazy"></li>
+		<li><img src="img/look-5.jpg" alt="흰색 보드복" width="420" height="682" loading="lazy"></li>
+		<li><img src="img/look-6.jpg" alt="파랑·흰색 보드복" width="420" height="682" loading="lazy"></li>
+		<li><img src="img/look-7.jpg" alt="빨간 보드복" width="420" height="682" loading="lazy"></li>
+		<li><img src="img/look-8.jpg" alt="검정 보드복" width="420" height="682" loading="lazy"></li>
+		<li><img src="img/look-9.jpg" alt="흑백 패턴 보드복" width="420" height="682" loading="lazy"></li>
+		<li><img src="img/look-10.jpg" alt="검정·흰색 보드복" width="420" height="682" loading="lazy"></li>
+	</ul>
+
+	<div class="wrap">
+		<figure class="staff">
+			<img src="img/staff.jpg" alt="국가대표스키샵 스태프 단체 사진" width="1280" height="600" loading="lazy">
+			<figcaption>장비 피팅부터 반납까지 국가대표 스태프가 안내합니다.</figcaption>
+		</figure>
+	</div>
+</section>
+
+<section class="guide section" id="guide" aria-labelledby="guide-title">
+	<div class="wrap">
+		<header class="section-head">
+			<p class="label">How it works</p>
+			<h2 id="guide-title">이용 순서</h2>
+		</header>
+		<ol class="steps">
+			<li><strong>견적 확인 후 예약 신청</strong><p>날짜와 인원, 필요한 품목을 고르고 예약을 신청합니다.</p></li>
+			<li><strong>예약 확인 연락</strong><p>매장에서 예약 내용을 확인해 연락드립니다. 예약 고객에게는 제휴 펜션 할인 쿠폰도 보내 드립니다.</p></li>
+			<li><strong>매장 방문</strong><p>방문 예정 시간에 리조트삼거리 매장으로 오셔서 예약자 이름을 말씀해 주세요.</p></li>
+			<li><strong>피팅 후 출발</strong><p>스태프가 장비와 의류를 맞춰 드립니다. 리프트권까지 받아 바로 슬로프로 가시면 됩니다.</p></li>
+		</ol>
+	</div>
+</section>
+
+<section class="location section" id="location" aria-labelledby="location-title">
+	<div class="wrap location-inner">
+		<div class="location-text">
+			<header class="section-head">
+				<p class="label">Location</p>
+				<h2 id="location-title">오시는 길</h2>
+			</header>
+			<p class="location-lead">무주리조트 입구 리조트삼거리에 있어 처음 오셔도 찾기 쉽습니다.</p>
+			<p class="address">전북 무주군 설천면 심곡리 680-1</p>
+			<div class="location-actions">
+				<a class="btn btn-dark" href="https://map.naver.com/p/entry/place/13208859" target="_blank" rel="noopener">네이버 지도에서 길찾기</a>
+				<a class="btn btn-line" href="tel:010-6484-3246">전화 010-6484-3246</a>
+			</div>
+		</div>
+		<img class="map" src="img/map.jpg" alt="리조트삼거리 37번 국도 옆 국가대표스키샵 위치 지도" width="1000" height="555" loading="lazy">
+	</div>
+</section>
+
+<section class="stay section" id="stay" aria-labelledby="stay-title">
+	<div class="wrap">
+		<header class="section-head">
+			<p class="label">Stay</p>
+			<h2 id="stay-title">제휴 펜션 할인</h2>
+			<p>국가대표에서 예약하시면 제휴 펜션 할인 쿠폰을 보내 드립니다. 쿠폰 화면을 캡처해 숙소에 보내고 전화로 예약하세요.</p>
+		</header>
+		<ul class="stay-list">
+			<li><a href="https://mugok.co.kr/" target="_blank" rel="noopener"><img src="img/pension8.jpg" alt="" width="460" height="248" loading="lazy"><span>무곡펜션</span></a></li>
+			<li><a href="http://www.무주네버랜드.com/" target="_blank" rel="noopener"><img src="img/pension9.jpg" alt="" width="460" height="248" loading="lazy"><span>네버랜드펜션</span></a></li>
+			<li><a href="http://mujusketch.com/" target="_blank" rel="noopener"><img src="img/pension1.jpg" alt="" width="460" height="248" loading="lazy"><span>무주 스케치펜션</span></a></li>
+			<li><a href="https://m.place.naver.com/accommodation/20495007/home" target="_blank" rel="noopener"><img src="img/pension2.jpg" alt="" width="460" height="248" loading="lazy"><span>무주 로베펜션</span></a></li>
+			<li><a href="http://rumine.kr/" target="_blank" rel="noopener"><img src="img/pension3.jpg" alt="" width="460" height="248" loading="lazy"><span>루마인펜션 <small>애견 동반</small></span></a></li>
+			<li><a href="http://www.guesthousemomo.com/" target="_blank" rel="noopener"><img src="img/pension5.jpg" alt="" width="460" height="248" loading="lazy"><span>무주 모모펜션</span></a></li>
+		</ul>
+	</div>
+</section>
+
+<section class="faq section" id="faq" aria-labelledby="faq-title">
+	<div class="wrap faq-inner">
+		<header class="section-head">
+			<p class="label">FAQ</p>
+			<h2 id="faq-title">자주 묻는 질문</h2>
+		</header>
+		<div class="faq-list">
+			<details>
+				<summary>카드 결제가 되나요?</summary>
+				<p>네, 카드로 결제하실 수 있습니다. 계좌이체를 원하시면 전북은행 063-322-6655(예금주 황인호)로 보내 주세요.</p>
+			</details>
+			<details>
+				<summary>리프트권 이용 시간은 언제부터 계산되나요?</summary>
+				<p>게이트를 처음 통과한 시각부터 계산됩니다. 이용 시간이 정설 시간과 겹치면 정설 시간만큼 늘어납니다.</p>
+			</details>
+			<details>
+				<summary>강습은 어떻게 진행되나요?</summary>
+				<p>최소 3시간이며 강사 1명이 1명부터 5명까지 가르칩니다. 비용은 강사 1명 기준입니다. 스키와 보드는 함께 진행하지 않고, 다른 일행과 섞어서 진행하지도 않습니다.</p>
+			</details>
+			<details>
+				<summary>헬멧과 고글은 꼭 써야 하나요?</summary>
+				<p>헬멧과 고글은 넘어졌을 때 머리를 보호하는 최소한의 안전장비입니다. 보드를 타신다면 엉덩이 충격을 줄여 주는 보호대도 권해 드립니다. 헬멧과 고글은 매년 새 제품으로 바꿉니다.</p>
+			</details>
+			<details>
+				<summary>예약 내용을 확인하고 싶어요.</summary>
+				<p><a href="https://www.okmuju.com/bbs/board.php?bo_table=08">예약 확인 페이지</a>에서 확인하시거나 010-6484-3246으로 전화 주세요.</p>
+			</details>
+			<details>
+				<summary>펜션 할인 쿠폰은 어떻게 쓰나요?</summary>
+				<p>예약 후 받으신 할인 쿠폰을 캡처해 숙소에 보내고, 전화로 숙소를 예약하시면 됩니다.</p>
+			</details>
+		</div>
+	</div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+	<div class="wrap footer-inner">
+		<img src="../theme/okmuju_2023/img/common/logo_w.png" alt="국가대표스키샵" width="169" height="32" loading="lazy">
+		<p>전북 무주군 설천면 심곡리 680-1 · 대표 황인호 · 사업자등록번호 578-40-00533 · 통신판매업신고 2019-전북무주-0069호</p>
+		<p>전화 010-6484-3246 · 063-322-6655 · 이메일 hih9612200@hanmail.net</p>
+	</div>
+</footer>
+
+<nav class="bottom-bar" aria-label="빠른 연락">
+	<a href="tel:010-6484-3246">전화</a>
+	<a href="https://pf.kakao.com/_cyxdZV" target="_blank" rel="noopener">카톡</a>
+	<a class="bottom-main" id="bottom-main" href="#quote">견적·예약</a>
+</nav>
+
+<script src="quote.js"></script>
+</body>
+</html>
+
