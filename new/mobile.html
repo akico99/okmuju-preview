@@ -62,7 +62,7 @@ var g5_cookie_domain = "";
 <header id="hd">
 
 	
-<!-- 개선 자리: 개장 할인 팝업은 첫 화면 안내 한 줄로 옮김 -->
+<!-- 개선: 개장 할인 이벤트 팝업은 넣지 않음 -->
 	<h1 class="logo"><a href="mobile.html"><img src="../theme/okmuju_2023/img/mobile/m_logo.png" alt="국가대표스키샵" title=""></a></h1>
 	<!--button type="button" id="hd_cate"><span class="sound_only"></span></button-->
 	<a href="tel:010-6484-3246" id="hd_call">전화상담</a>
@@ -96,21 +96,21 @@ var g5_cookie_domain = "";
 	<div class="main_mask"></div>
 		<div id="main_visual">
 		<div><img src="img/2026/m/1.jpg" class="img_fix" fetchpriority="high" /></div>
-		<div><img src="img/2026/m/2.jpg" class="img_fix" /></div>
-		<div><img src="img/2026/m/3.jpg" class="img_fix" /></div>
-		<div><img src="img/2026/m/4.jpg" class="img_fix" /></div>
-		<div><img src="img/2026/m/5.jpg" class="img_fix" /></div>
-		<div><img src="img/2026/m/6.jpg" class="img_fix" /></div>
-		<div><img src="img/2026/m/7.jpg" class="img_fix" /></div>
-		<div><img src="img/2026/m/8.jpg" class="img_fix" /></div>
-		<div><img src="img/2026/m/9.jpg" class="img_fix" /></div>
-		<div><img src="img/2026/m/10.jpg" class="img_fix" /></div>
+		<!-- 개선: 2~10번째 사진은 첫 사진을 받은 뒤 okmuju-plus.js가 data-src로 불러옴 -->
+		<div><img data-src="img/2026/m/2.jpg" class="img_fix" alt="" /></div>
+		<div><img data-src="img/2026/m/3.jpg" class="img_fix" alt="" /></div>
+		<div><img data-src="img/2026/m/4.jpg" class="img_fix" alt="" /></div>
+		<div><img data-src="img/2026/m/5.jpg" class="img_fix" alt="" /></div>
+		<div><img data-src="img/2026/m/6.jpg" class="img_fix" alt="" /></div>
+		<div><img data-src="img/2026/m/7.jpg" class="img_fix" alt="" /></div>
+		<div><img data-src="img/2026/m/8.jpg" class="img_fix" alt="" /></div>
+		<div><img data-src="img/2026/m/9.jpg" class="img_fix" alt="" /></div>
+		<div><img data-src="img/2026/m/10.jpg" class="img_fix" alt="" /></div>
 	</div>
 	</div><!-- //visual -->
 
-<!-- 개선: 휴대폰 첫 화면 사진 아래 개장 할인·가격·견적 버튼·평점 -->
+<!-- 개선: 휴대폰 첫 화면 사진 아래 가격·견적 버튼·평점 -->
 <div class="plus-mhero">
-	<p class="plus-event" data-until="2026-12-18"><strong>개장 할인 이벤트</strong>12월 18일까지 리프트 6시간권 <b>35,000원부터</b><small>슬로프 2면 이하 35,000원, 3면 이하 45,000원 · 중복 할인 불가</small></p>
 	<p class="plus-hero-price"><span>리프트 6시간권 대인</span> <strong>주중 61,000원</strong> · <strong>주말 71,000원</strong> <s>정가 83,000원 · 97,000원</s></p>
 	<p class="plus-hero-actions"><a class="plus-btn plus-btn-main" href="#omf">견적 계산하기</a><a class="plus-btn plus-btn-line" href="https://pf.kakao.com/_cyxdZV" target="_blank" rel="noopener">카톡 상담</a></p>
 	<p class="plus-hero-proof"><b>★ 4.93</b> 네이버 방문자 리뷰 660건 <small>2026.12.16 기준</small><br>리프트권 할인판매량 8년 연속 1위</p>

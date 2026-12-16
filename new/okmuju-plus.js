@@ -1,7 +1,8 @@
 // 국가대표스키샵 개선 블록 동작 (PC index.html·휴대폰 mobile.html 공용)
 // - 견적 계산: 날짜로 주중·주말을 정하고, 리프트권 시간과 품목별 인원으로 합계와 리프트권 정가 대비 절약액을 보여 준다.
 // - 예약 신청: 5칸을 확인하고 완료 화면을 보여 준다. 미리보기라 어디에도 전송하지 않는다.
-// - PC 하단 견적 바·휴대폰 하단 바에 합계를 보여 주고, 개장 할인 안내는 기간이 지나면 숨긴다.
+// - PC 하단 견적 바·휴대폰 하단 바에 합계를 보여 준다.
+// - 첫 화면 슬라이드는 첫 장을 먼저 받고 나머지 장을 그 뒤에 받아, 느린 휴대폰 회선에서 첫 사진이 빨리 뜨게 한다.
 (function () {
 	'use strict';
 
@@ -31,10 +32,18 @@
 		return now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
 	}
 
-	// 개장 할인 안내: data-until 날짜가 지나면 숨긴다
-	Array.prototype.forEach.call(document.querySelectorAll('[data-until]'), function (notice) {
-		if (todayValue() > notice.getAttribute('data-until')) notice.hidden = true;
-	});
+	// 첫 화면 슬라이드: 첫 장을 다 받은 뒤 나머지 장을 받는다 (휴대폰은 data-src 이미지, PC는 배경 사진 2~9장)
+	var visual = document.getElementById('main_visual');
+	if (visual) {
+		var firstSlide = new Image();
+		firstSlide.onload = firstSlide.onerror = function () {
+			visual.classList.add('plus-slides-ready');
+			Array.prototype.forEach.call(visual.querySelectorAll('img[data-src]'), function (image) {
+				image.src = image.getAttribute('data-src');
+			});
+		};
+		firstSlide.src = document.body.classList.contains('plus-m') ? 'img/2026/m/1.jpg' : 'img/2026/p/1.jpg';
+	}
 
 	var quoteForm = document.getElementById('plus-quote-form');
 	if (!quoteForm) return;

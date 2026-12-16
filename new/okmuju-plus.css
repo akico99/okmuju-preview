@@ -4,16 +4,17 @@
    색은 기존 테마와 이미지에서 가져왔다: 하늘색 #18a8f1, 하단 바 #3a68f3, 버튼 남색 #001f64, 버튼 파랑 #5590ff,
    표 머리 #50a5cc, 표 숫자 #10499a, 견적 금액 #f81c40, 견적 버튼 금색 #c8b376 */
 
-/* 첫 화면 배경 사진: 같은 사진을 같은 크기로 다시 압축한 파일 (PC) */
+/* 첫 화면 배경 사진: 같은 사진을 같은 크기로 다시 압축한 파일 (PC). 2~9장은 첫 장을 받은 뒤(plus-slides-ready) 받는다 */
 #main_visual .img1 { background-image:url('img/2026/p/1.jpg'); }
-#main_visual .img2 { background-image:url('img/2026/p/2.jpg'); }
-#main_visual .img3 { background-image:url('img/2026/p/3.jpg'); }
-#main_visual .img4 { background-image:url('img/2026/p/4.jpg'); }
-#main_visual .img5 { background-image:url('img/2026/p/5.jpg'); }
-#main_visual .img6 { background-image:url('img/2026/p/6.jpg'); }
-#main_visual .img7 { background-image:url('img/2026/p/7.jpg'); }
-#main_visual .img8 { background-image:url('img/2026/p/8.jpg'); }
-#main_visual .img9 { background-image:url('img/2026/p/9.jpg'); }
+#main_visual .img2, #main_visual .img3, #main_visual .img4, #main_visual .img5, #main_visual .img6, #main_visual .img7, #main_visual .img8, #main_visual .img9 { background-image:none; }
+#main_visual.plus-slides-ready .img2 { background-image:url('img/2026/p/2.jpg'); }
+#main_visual.plus-slides-ready .img3 { background-image:url('img/2026/p/3.jpg'); }
+#main_visual.plus-slides-ready .img4 { background-image:url('img/2026/p/4.jpg'); }
+#main_visual.plus-slides-ready .img5 { background-image:url('img/2026/p/5.jpg'); }
+#main_visual.plus-slides-ready .img6 { background-image:url('img/2026/p/6.jpg'); }
+#main_visual.plus-slides-ready .img7 { background-image:url('img/2026/p/7.jpg'); }
+#main_visual.plus-slides-ready .img8 { background-image:url('img/2026/p/8.jpg'); }
+#main_visual.plus-slides-ready .img9 { background-image:url('img/2026/p/9.jpg'); }
 
 .plus-quote, .plus-price, .plus-lift, .plus-visit, .plus-sec, .plus-bar, .plus-mbar {
 	font-family:'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
@@ -28,13 +29,8 @@
 .plus-btn-main::after { content:"→"; margin-left:10px; font-weight:400; }
 .plus-btn-line { border:2px solid currentColor; color:#222; }
 
-/* 첫 화면: 개장 할인 안내(팝업 대신), 가격, 견적 버튼, 평점 (PC는 첫 화면 글 안, 휴대폰은 사진 아래 띠) */
+/* 첫 화면: 가격, 견적 버튼, 평점 (PC는 첫 화면 글 안, 휴대폰은 사진 아래 띠) */
 body:not(.plus-m) .video_visual .visual_txt { top:calc(50% + 10px); }
-.video_visual .visual_txt .plus-event { width:1400px; margin:0 auto 22px; font-size:17px; line-height:1.6; }
-.plus-event strong { display:inline-block; margin-right:10px; padding:1px 10px; background:#3a68f3; color:#fff; font-weight:700; }
-.plus-event b { color:#18a8f1; font-weight:700; white-space:nowrap; }
-.plus-event small { font-size:inherit; opacity:0.85; }
-.plus-event small::before { content:" · "; }
 .video_visual .visual_txt .plus-hero { width:1400px; margin:26px auto 0; }
 .plus-hero-price { font-size:22px; line-height:1.5; }
 .plus-hero-price strong { color:#18a8f1; font-weight:700; }
@@ -193,11 +189,6 @@ body.plus-m #side_quick { bottom:66px; transition:opacity 0.2s; }
 body.plus-m.plus-quote-visible #side_quick { opacity:0; pointer-events:none; }
 
 body.plus-m .plus-mhero { padding:18px 15px 22px; background:#fff; color:#222; font-family:'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; letter-spacing:-0.5px; word-break:keep-all; }
-body.plus-m .plus-mhero .plus-event { margin:0 0 14px; font-size:14px; line-height:1.6; }
-body.plus-m .plus-mhero .plus-event strong { margin-right:6px; padding:0 6px; }
-body.plus-m .plus-mhero .plus-event b { color:#f81c40; }
-body.plus-m .plus-mhero .plus-event small { display:block; font-size:12px; color:#777; opacity:1; }
-body.plus-m .plus-mhero .plus-event small::before { content:none; }
 body.plus-m .plus-mhero .plus-hero-price { font-size:19px; font-weight:700; line-height:1.45; }
 body.plus-m .plus-mhero .plus-hero-price span { display:block; font-size:14px; font-weight:500; color:#555; }
 body.plus-m .plus-mhero .plus-hero-price strong { color:#10499a; }
