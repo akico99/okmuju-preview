@@ -1,5 +1,5 @@
 // 국가대표스키샵 개선 블록 동작 (PC index.html·휴대폰 mobile.html 공용)
-// - 첫 화면 사진: 첫 장을 먼저 받고 나머지 장을 그 뒤에 받아 5초마다 바꿔 보여 준다.
+// - 첫 화면 사진: 첫 장을 먼저 받고, 그 뒤에 나머지 장과 아래 슬라이드의 2번째 이후 사진(data-src)을 받는다. 첫 화면 사진은 5초마다 바꿔 보여 준다.
 // - 견적 계산: 날짜로 주중·주말을 정하고, 리프트권 시간과 품목별 인원으로 예상 금액을 보여 준다.
 // - 예약 신청: 5칸을 확인하고 완료 화면을 보여 준다. 미리보기라 어디에도 전송하지 않는다.
 // - PC 하단 예약 바·휴대폰 하단 바에 합계를 보여 준다.
@@ -32,12 +32,13 @@
 		return now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
 	}
 
-	// 첫 화면 사진: 첫 장을 받은 뒤 나머지 장을 불러오고, 5초마다 다음 사진으로 넘긴다
+	// 첫 화면 사진: 첫 장을 받은 뒤 data-src로 미뤄 둔 사진(첫 화면 나머지 장, 아래 슬라이드 2번째 이후 사진)을 불러오고, 5초마다 다음 사진으로 넘긴다
 	// (다음 사진을 아직 다 받지 못했으면 그 차례는 건너뛰고, 동작 줄이기 설정이면 첫 장에 머문다)
 	var heroPhotos = Array.prototype.slice.call(document.querySelectorAll('.plus-top-photos img'));
 	function startHeroPhotos() {
-		heroPhotos.forEach(function (photo) {
-			if (photo.hasAttribute('data-src')) photo.src = photo.getAttribute('data-src');
+		Array.prototype.forEach.call(document.querySelectorAll('img[data-src]'), function (photo) {
+			photo.src = photo.getAttribute('data-src');
+			photo.removeAttribute('data-src');
 		});
 		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 		var current = 0;
@@ -51,7 +52,10 @@
 	}
 	if (heroPhotos.length > 1) {
 		if (heroPhotos[0].complete) startHeroPhotos();
-		else heroPhotos[0].addEventListener('load', startHeroPhotos);
+		else {
+			heroPhotos[0].addEventListener('load', startHeroPhotos);
+			heroPhotos[0].addEventListener('error', startHeroPhotos);
+		}
 	}
 
 	var quoteForm = document.getElementById('plus-quote-form');
