@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
+<script>
+// 사본 배포 전용: 실제 사이트(그누보드)처럼 휴대폰으로 열면 모바일 메인을 보여 준다.
+if (/phone|samsung|lgtel|mobile|[^A]skt|nokia|blackberry|BB10|android|sony/i.test(navigator.userAgent)) location.replace("mobile.html" + location.hash);
+</script>
 <meta http-equiv="imagetoolbar" content="no">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name='description' content='무주 스키장 내 스키샵&렌탈샵 중 가장 많은 무주리조트 리프트권 할인을 고객님들께 제공한 1등 업체로 매년 장비와 의류를 교체하는 매장입니다'>
