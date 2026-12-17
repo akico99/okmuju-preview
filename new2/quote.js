@@ -1,0 +1,247 @@
+// 국가대표스키샵 개선판 버전 2 동작
+// - 휴대폰 메뉴: 버튼으로 열고 닫고, 메뉴 안 링크를 누르면 닫는다.
+// - 매장 영상: 누르면 그 자리에서 유튜브를 불러와 재생한다(처음에는 썸네일만 받아 첫 화면을 가볍게).
+// - 견적 계산: 날짜로 주중·주말을 정하고, 리프트권 시간과 품목별 인원으로 예상 금액을 보여 준다.
+// - 예약 신청: 5칸을 확인하고 완료 화면을 보여 준다. 미리보기라 어디에도 전송하지 않는다.
+// - 휴대폰 하단 바: 금액이 생기면 "388,000원 · 예약 신청"처럼 보여 준다.
+(function () {
+	'use strict';
+
+	// 리프트권 1인 요금 [주중, 주말] (26/27 시즌 셀프견적 기준). 렌탈·강습 요금은 각 줄의 data-weekday·data-weekend에 있고,
+	// 요금 앞에 붙는 기준은 data-unit(강습은 '강사 1명', 없으면 '1인')이다.
+	var LIFT_PRICES = {
+		3: { liftAdult: [46000, 56000], liftChild: [37000, 45000] },
+		4: { liftAdult: [53000, 64000], liftChild: [42000, 50000] },
+		6: { liftAdult: [61000, 71000], liftChild: [48000, 56000] }
+	};
+	var WEEKDAY_NAMES = ['일', '월', '화', '수', '목', '금', '토'];
+	var DAY_HINT = '날짜를 고르면 주중·주말 요금이 자동으로 맞춰집니다. 공휴일이면 주말·공휴일을 눌러 주세요.';
+
+	// 휴대폰 메뉴
+	var header = document.querySelector('.site-header');
+	var menuButton = document.getElementById('menu-button');
+	function setMenu(open) {
+		header.classList.toggle('is-open', open);
+		document.body.classList.toggle('menu-open', open);
+		menuButton.setAttribute('aria-expanded', String(open));
+		menuButton.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+	}
+	menuButton.addEventListener('click', function () {
+		setMenu(!header.classList.contains('is-open'));
+	});
+	document.getElementById('main-nav').addEventListener('click', function (event) {
+		if (event.target.closest('a')) setMenu(false);
+	});
+
+	// 매장 영상
+	Array.prototype.forEach.call(document.querySelectorAll('[data-youtube]'), function (card) {
+		card.addEventListener('click', function () {
+			var frame = document.createElement('iframe');
+			frame.src = 'https://www.youtube-nocookie.com/embed/' + card.getAttribute('data-youtube') + '?autoplay=1&rel=0';
+			frame.title = '헬스키TV 매장 소개 영상';
+			frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+			frame.allowFullscreen = true;
+			var player = document.createElement('div');
+			player.className = 'video-card';
+			player.appendChild(frame);
+			card.replaceWith(player);
+		});
+	});
+
+	var quote = document.getElementById('quote');
+	if (!quote) return;
+
+	var dateInput = document.getElementById('q-date');
+	var dayHint = document.getElementById('q-day-hint');
+	var rows = Array.prototype.slice.call(quote.querySelectorAll('.q-row'));
+	var summaryDay = document.getElementById('q-summary-day');
+	var linesList = document.getElementById('q-lines');
+	var totalText = document.getElementById('q-total');
+	var openButton = document.getElementById('q-open');
+	var booking = document.getElementById('booking');
+	var nameInput = document.getElementById('bk-name');
+	var phoneInput = document.getElementById('bk-phone');
+	var timeSelect = document.getElementById('bk-time');
+	var memoInput = document.getElementById('bk-memo');
+	var account = document.getElementById('bk-account');
+	var bookingError = document.getElementById('bk-error');
+	var done = document.getElementById('bk-done');
+	var result = document.getElementById('bk-result');
+	var barMain = document.getElementById('bar-main');
+
+	var state = { weekend: false, total: 0, lines: [] };
+
+	function won(amount) {
+		return amount.toLocaleString('ko-KR') + '원';
+	}
+
+	function toDate(value) {
+		var parts = value.split('-').map(Number);
+		return new Date(parts[0], parts[1] - 1, parts[2]);
+	}
+
+	function formatDate(value) {
+		var date = toDate(value);
+		return (date.getMonth() + 1) + '월 ' + date.getDate() + '일 (' + WEEKDAY_NAMES[date.getDay()] + ')';
+	}
+
+	function todayValue() {
+		var now = new Date();
+		return now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+	}
+
+	function checkedValue(form, name) {
+		var checked = form.querySelector('input[name="' + name + '"]:checked');
+		return checked ? checked.value : '';
+	}
+
+	function unitPrice(row, dayIndex, hours) {
+		var item = row.getAttribute('data-item');
+		if (LIFT_PRICES[hours][item]) return LIFT_PRICES[hours][item][dayIndex];
+		return Number(row.getAttribute(dayIndex ? 'data-weekend' : 'data-weekday'));
+	}
+
+	function render() {
+		var weekend = checkedValue(quote, 'day') === 'weekend';
+		var dayIndex = weekend ? 1 : 0;
+		var hours = Number(checkedValue(quote, 'hours'));
+		var total = 0;
+		var lines = [];
+
+		rows.forEach(function (row) {
+			var price = unitPrice(row, dayIndex, hours);
+			var count = Number(row.querySelector('output').textContent);
+			var name = row.getAttribute('data-name').replace('{h}', hours);
+			row.querySelector('[data-price]').textContent = (row.getAttribute('data-unit') || '1인') + ' ' + won(price);
+			if (count === 0) return;
+			lines.push({ name: name, count: count, amount: price * count });
+			total += price * count;
+		});
+
+		linesList.textContent = '';
+		if (lines.length === 0) {
+			var empty = document.createElement('li');
+			empty.className = 'summary-empty';
+			empty.textContent = '품목을 고르면 여기에 담깁니다.';
+			linesList.appendChild(empty);
+		}
+		lines.forEach(function (line) {
+			var item = document.createElement('li');
+			var label = document.createElement('span');
+			var amount = document.createElement('span');
+			label.textContent = line.name + ' × ' + line.count;
+			amount.textContent = won(line.amount);
+			item.appendChild(label);
+			item.appendChild(amount);
+			linesList.appendChild(item);
+		});
+
+		summaryDay.textContent = (dateInput.value ? formatDate(dateInput.value) + ' · ' : '') + (weekend ? '주말·공휴일' : '주중') + ' 요금';
+		totalText.textContent = total.toLocaleString('ko-KR');
+		openButton.disabled = total === 0;
+		barMain.textContent = total ? won(total) + ' · 예약 신청' : '예약하기';
+		state = { weekend: weekend, total: total, lines: lines };
+	}
+
+	// 날짜를 고르면 주중·주말을 자동으로 맞춘다 (공휴일은 손님이 직접 고른다)
+	dateInput.min = todayValue();
+	dateInput.addEventListener('change', function () {
+		if (dateInput.value) {
+			var day = toDate(dateInput.value).getDay();
+			var weekend = day === 0 || day === 6;
+			quote.querySelector('input[name="day"][value="' + (weekend ? 'weekend' : 'weekday') + '"]').checked = true;
+			dayHint.textContent = formatDate(dateInput.value) + ' · ' + (weekend ? '주말' : '주중') + ' 요금입니다. 공휴일이면 주말·공휴일을 눌러 주세요.';
+		} else {
+			dayHint.textContent = DAY_HINT;
+		}
+		render();
+	});
+
+	// 인원 더하기·빼기 (0~20명)
+	quote.addEventListener('click', function (event) {
+		var button = event.target.closest('[data-step]');
+		if (!button) return;
+		var output = button.parentNode.querySelector('output');
+		output.textContent = Math.min(20, Math.max(0, Number(output.textContent) + Number(button.getAttribute('data-step'))));
+		render();
+	});
+	quote.addEventListener('change', render);
+	quote.addEventListener('submit', function (event) { event.preventDefault(); });
+
+	// 예약 신청 열기: 예상 금액의 버튼, 휴대폰 하단 바(금액이 있을 때)
+	function showBooking() {
+		booking.hidden = false;
+		done.hidden = true;
+		booking.scrollIntoView({ block: 'start' });
+		nameInput.focus({ preventScroll: true });
+	}
+	openButton.addEventListener('click', showBooking);
+	barMain.addEventListener('click', function (event) {
+		if (state.total === 0) return;
+		event.preventDefault();
+		showBooking();
+	});
+
+	for (var hour = 8; hour <= 22; hour++) {
+		var option = document.createElement('option');
+		option.value = option.textContent = String(hour).padStart(2, '0') + ':00';
+		timeSelect.appendChild(option);
+	}
+
+	phoneInput.addEventListener('input', function () {
+		var digits = phoneInput.value.replace(/\D/g, '').slice(0, 11);
+		var middleLength = digits.length === 10 ? 3 : 4;
+		var parts = [digits.slice(0, 3), digits.slice(3, 3 + middleLength), digits.slice(3 + middleLength)];
+		phoneInput.value = parts.filter(Boolean).join('-');
+	});
+
+	booking.addEventListener('change', function (event) {
+		if (event.target.name === 'pay') account.hidden = event.target.value !== '계좌이체';
+	});
+
+	booking.addEventListener('submit', function (event) {
+		event.preventDefault();
+		var name = nameInput.value.trim();
+		var pay = checkedValue(booking, 'pay');
+		var problems = [
+			[!dateInput.value, '이용 날짜를 골라 주세요.', dateInput],
+			[state.total === 0, '품목을 하나 이상 골라 주세요.', quote.querySelector('[data-step="1"]')],
+			[!name, '예약자명을 적어 주세요.', nameInput],
+			[!/^01\d{8,9}$/.test(phoneInput.value.replace(/\D/g, '')), '연락처를 010-0000-0000 형식으로 적어 주세요.', phoneInput],
+			[!timeSelect.value, '방문 예정 시간을 골라 주세요.', timeSelect],
+			[!pay, '결제 방법을 골라 주세요.', booking.querySelector('input[name="pay"]')]
+		].filter(function (problem) { return problem[0]; });
+		if (problems.length) {
+			bookingError.textContent = problems[0][1];
+			problems[0][2].focus();
+			return;
+		}
+		bookingError.textContent = '';
+
+		var details = [
+			['이용일', formatDate(dateInput.value) + ' · ' + (state.weekend ? '주말·공휴일' : '주중') + ' 요금'],
+			['구성', state.lines.map(function (line) { return line.name + ' ' + line.count; }).join(', ')],
+			['예상 금액', won(state.total)],
+			['예약자', name],
+			['연락처', phoneInput.value],
+			['방문 시간', timeSelect.value],
+			['결제', pay]
+		];
+		if (memoInput.value.trim()) details.push(['요청 사항', memoInput.value.trim()]);
+		result.textContent = '';
+		details.forEach(function (pair) {
+			var term = document.createElement('dt');
+			var detail = document.createElement('dd');
+			term.textContent = pair[0];
+			detail.textContent = pair[1];
+			result.appendChild(term);
+			result.appendChild(detail);
+		});
+		booking.hidden = true;
+		done.hidden = false;
+		done.scrollIntoView({ block: 'start' });
+		done.focus({ preventScroll: true });
+	});
+
+	render();
+})();
