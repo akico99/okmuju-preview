@@ -6,7 +6,8 @@
 (function () {
 	'use strict';
 
-	// 리프트권 1인 요금 [주중, 주말] (26/27 시즌 셀프견적 기준). 렌탈·강습 요금은 각 줄의 data-weekday·data-weekend에 있다.
+	// 리프트권 1인 요금 [주중, 주말] (26/27 시즌 셀프견적 기준). 렌탈·강습 요금은 각 줄의 data-weekday·data-weekend에 있고,
+	// 요금 앞에 붙는 기준은 data-unit(강습은 '강사 1명', 없으면 '1인')이다.
 	var LIFT_PRICES = {
 		3: { liftAdult: [46000, 56000], liftChild: [37000, 45000] },
 		4: { liftAdult: [53000, 64000], liftChild: [42000, 50000] },
@@ -94,7 +95,7 @@
 			var price = unitPrice(row, dayIndex, hours);
 			var count = Number(row.querySelector('output').textContent);
 			var name = row.getAttribute('data-name').replace('{h}', hours);
-			row.querySelector('[data-price]').textContent = '1인 ' + won(price);
+			row.querySelector('[data-price]').textContent = (row.getAttribute('data-unit') || '1인') + ' ' + won(price);
 			if (count === 0) return;
 			lines.push({ name: name, count: count, amount: price * count });
 			total += price * count;
