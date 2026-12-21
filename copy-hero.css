@@ -1,0 +1,86 @@
+/* 첫 화면 문구 시안(copy1~6) 공통 스타일
+   기존 .visual_txt 자리에 .hero-copy를 놓는다. 화면 전체를 고르게 어둡게 하던 덮개 대신 글 뒤쪽만 진하게 깔아
+   사진은 살리고 글은 또렷하게 읽히게 한다. 강조는 두 단계만 쓴다.
+   - 하늘색(기존 사이트 색 #18a8f1 계열): 제목의 핵심 말과 '전액 환불'
+   - 흰색 굵게: 그 밖에 짚어 줄 말
+   PC 파일은 .is-pc, 휴대폰 파일은 .is-mobile을 붙인다. */
+.hero-copy {
+	position: absolute;
+	z-index: 99;
+	left: 0;
+	right: 0;
+	color: #fff;
+	font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+	letter-spacing: -0.02em;
+	word-break: keep-all;
+	overflow-wrap: break-word;
+}
+.hero-copy p,
+.hero-copy h2 { margin: 0; }
+/* 기존 테마의 p { word-break: break-all }이 낱말 중간을 끊으므로 첫 화면 문구 안에서는 낱말 단위로 줄을 바꾼다 */
+.hero-copy p { word-break: keep-all; }
+.hero-kicker {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	color: rgba(255, 255, 255, .9);
+	font-weight: 700;
+	letter-spacing: .2em;
+	line-height: 1;
+}
+.hero-kicker::before {
+	content: "";
+	flex: none;
+	width: 28px;
+	height: 2px;
+	background: #18a8f1;
+}
+.hero-title {
+	font-weight: 800;
+	line-height: 1.2;
+	letter-spacing: -.045em;
+	text-shadow: 0 2px 18px rgba(0, 0, 0, .25);
+}
+.hero-title em {
+	color: #34b8ff;
+	font-style: normal;
+}
+.hero-lead { color: rgba(255, 255, 255, .86); }
+.hero-lead b { color: #fff; font-weight: 700; }
+.hero-copy .key { color: #34b8ff; font-weight: 800; }
+.hero-foot {
+	border-top: 1px solid rgba(255, 255, 255, .24);
+	color: rgba(255, 255, 255, .82);
+}
+.hero-foot b { color: #fff; font-weight: 800; }
+.hero-foot .star { color: #ffc83d; }
+.hero-foot small { color: rgba(255, 255, 255, .6); font-size: .9em; }
+
+/* PC: 머리글(70px)과 아래 견적신청 띠(110px) 사이 가운데, 왼쪽 정렬 */
+.hero-copy.is-pc {
+	top: calc(50% - 20px);
+	transform: translateY(-50%);
+	padding: 0 max(64px, calc((100% - 1320px) / 2));
+}
+.is-pc .hero-kicker { margin-bottom: 24px; font-size: 15px; }
+.is-pc .hero-title { font-size: clamp(46px, 4vw, 64px); }
+.is-pc .hero-lead { margin-top: 26px; font-size: clamp(18px, 1.35vw, 21px); line-height: 1.7; }
+.is-pc .hero-foot { display: inline-block; margin-top: 30px; padding: 18px 40px 0 0; font-size: 16px; }
+.hero-copy.is-pc ~ .main_mask {
+	background: linear-gradient(90deg, rgba(7, 13, 26, .84) 0%, rgba(7, 13, 26, .66) 34%, rgba(7, 13, 26, .28) 58%, rgba(7, 13, 26, .06) 78%);
+}
+
+/* 휴대폰: 사진 아래쪽에 둔다. 제목은 오른쪽 빠른 메뉴(폭 70px)보다 위에 있어 전체 폭을 쓰고,
+   빠른 메뉴와 같은 높이에 오는 설명·평점 줄만 오른쪽을 비운다 */
+.hero-copy.is-mobile { bottom: 28px; padding: 0 20px; }
+.is-mobile .hero-kicker { margin-bottom: 14px; font-size: 12px; }
+.is-mobile .hero-title { font-size: clamp(28px, 8.2vw, 36px); line-height: 1.22; }
+.is-mobile .hero-lead { margin-top: 16px; padding-right: 64px; font-size: 15px; line-height: 1.62; }
+.is-mobile .hero-lead p + p { margin-top: 4px; }
+.is-mobile .hero-lead p,
+.is-mobile .hero-foot { text-wrap: balance; }
+.is-mobile .hero-foot { margin: 18px 64px 0 0; padding-top: 14px; font-size: 13.5px; line-height: 1.5; }
+.is-mobile .hero-foot small { display: block; }
+.hero-copy.is-mobile ~ .main_mask {
+	background: linear-gradient(0deg, rgba(6, 11, 22, .9) 0%, rgba(6, 11, 22, .72) 42%, rgba(6, 11, 22, .25) 72%, rgba(6, 11, 22, .1) 100%);
+}
